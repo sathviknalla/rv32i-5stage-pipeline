@@ -73,6 +73,22 @@ Synthesized and implemented Out-Of-Context (OOC) using **Vivado 2025.2** on Xili
 
 ---
 
+## ASIC Physical Design (Sky130A, LibreLane / OpenLane 2)
+Full RTL-to-GDSII signoff completed using **LibreLane** (Yosys `0.62`, OpenROAD `dcf36133a`, Magic, Netgen, KLayout `0.30.7`) on **Sky130A (`sky130_fd_sc_hd`)**. Full audit details in [`AUDIT_REPORT.md`](AUDIT_REPORT.md) and raw metrics in `asic_sky130/`.
+
+| Metric | Result | Notes |
+| :--- | :--- | :--- |
+| **Routing / Magic DRC / KLayout DRC** | **0 / 0 / 0** | PASS |
+| **Magic-vs-KLayout XOR / Netgen LVS** | **0 / 0** | PASS (0 device/net/property diffs) |
+| **Die / Core Area** | **233,125 µm²** / **216,951 µm²** | 12,943 std cells (56.27% util) |
+| **Setup WNS (`nom_tt_025C_1v80`)** | **+9.070 ns** @ 20 ns | **~91.5 MHz** typical |
+| **Setup WNS (`max_ss_100C_1v60`)** | **-1.544 ns** @ 20 ns | **~46.4 MHz** worst-case SS |
+| **Hold WNS (`min_ff_n40C_1v95`)** | **+0.108 ns** | **0** hold violations across all 9 corners |
+| **Total Power (`nom_tt_025C_1v80`)** | **8.053 mW** | 5.745 mW internal, 2.308 mW switching, 228.9 nW leakage (vectorless) |
+| **GDSII** | `rv32i_core.gds` (18.16 MB) | SHA256: `1cf0731252e32a54...6a5029a` |
+
+---
+
 ## Scope & Known Limitations
 * **No CSRs / Exceptions / Interrupts**
 * **No M-extension or C-extension**
