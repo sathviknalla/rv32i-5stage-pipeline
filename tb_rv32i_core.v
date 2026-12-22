@@ -5,12 +5,14 @@ module tb_rv32i_core();
     reg clk;
     reg rst;
     wire [31:0] test_result;
-    
+
     wire [31:0] pc_if, instr_if;
     wire [31:0] alu_result_mem, write_data_mem;
     wire MemWrite_mem, MemRead_mem;
     wire [2:0] funct3_mem;
     wire [31:0] mem_read_data_mem;
+
+    integer cycle_count;
 
     instr_mem IMEM(
         .addr(pc_if), .instr(instr_if)
@@ -40,23 +42,33 @@ module tb_rv32i_core();
     initial begin
         clk = 0;
         rst = 1;
+        cycle_count = 0;
         #20 rst = 0;
     end
-    
+
     always @(posedge clk) begin
-        if (test_result == 32'd1) begin
-            $display("=================================================");
-            $display("Test Passed: rv32i pipeline achieved correctness.");
-            $display("=================================================");
-            $finish;
+        if (!rst) begin
+            cycle_count <= cycle_count + 1;
+            if (test_result == 32'd1) begin
+                $display("========================================================");
+                $display("PASS: All 58 RV32I checks passed in %0d cycles.", cycle_count);
+                $display("========================================================");
+                $finish;
+            end else if (test_result != 32'd0) begin
+                $display("========================================================");
+                $display("FAIL: Test ID %0d failed at cycle %0d (code=%0d).",
+                         test_result >> 1, cycle_count, test_result);
+                $display("========================================================");
+                $fatal(1);
+            end
         end
     end
 
     // Timeout
     initial begin
-        #5000;
-        $display("Test Failed: Timeout reached before test completion.");
-        $finish;
+        #10000;
+        $display("FAIL: Timeout reached before test completion (pc=0x%08h).", pc_if);
+        $fatal(1);
     end
 
 endmodule

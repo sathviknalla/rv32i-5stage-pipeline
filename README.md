@@ -1,21 +1,23 @@
 # RV32I 5-Stage Pipelined Processor
 
-A Verilog-based 32-bit RISC-V processor targeting the **Xilinx Artix-7 FPGA**. This project implements a classic 5-stage pipeline with hardware hazard management and data forwarding.
+A Verilog-based 32-bit RISC-V processor targeting the **Xilinx Artix-7 FPGA**. Implements a classic 5-stage pipeline (`IF`, `ID`, `EX`, `MEM`, `WB`) with data forwarding, load-use hazard interlocking, deferred branch resolution, and targeted ALU operand isolation.
 
 ---
 
-## 📌 Project Highlights
-* **Verilog-based 32-bit RISC-V processor implementation on FPGA using Xilinx Vivado with pipeline optimization and hardware verification.**
-* **Built a 5-stage RV32I processor pipeline in Verilog using Xilinx Vivado, implementing complete data forwarding and hazard handling logic.**
-* **Optimized ALU datapath architecture to reduce dynamic power to 35.0 mW by utilizing targeted operand isolation techniques throughout.**
-* **Deferred branch logic to MEM stage for strict timing closure, achieving maximum clock frequency of 91.9 MHz with positive margins.**
-* **Verified RTL functionality across comprehensive test suites, achieving compact implementation using 951 LUTs and 635 FPGA registers.**
+## Project Highlights
+* **5-stage RV32I Pipeline**: Implements **37 RV32I base integer instructions** (excluding `FENCE`, `ECALL`, and `EBREAK`) with MEM/WB forwarding and 1-cycle load-use hazard stalling.
+* **Verified Correctness**: Passes a **58-check self-checking RV32I verification suite** (`tests/gen_rv32i_tests.py` + `tb_rv32i_core.v`) in Icarus Verilog in **292 cycles**, covering all 10 R-type, 9 I-type ALU, 5 Load, 3 Store, 6 Branch (taken & not-taken), `JAL`, `JALR`, `LUI`, `AUIPC`, `x0` immutability, forwarding priority, load-use stalls, and simultaneous load-use stall + taken branch redirect.
+* **Fixed Critical Pipeline Bugs**:
+  * Aligned `alu` `ALUCtrl` case encodings with `control_unit` (previously only `ADD` matched).
+  * Fixed lost branch redirect on simultaneous load-use stall (`pc_reg` stall input changed to `stall && !pc_redirect`).
+  * Removed duplicate operand isolation inside `alu` (external `alu_in_a`/`alu_in_b` isolation already handles it).
+  * Separated `instr_mem.v` and `data_mem.v` out of `rv32i_core.v` so the core RTL is cleanly synthesizable.
+* **Timing Closure (Vivado 2025.2, Artix-7)**: Post-route **WNS = +1.002 ns** (`TNS = 0.000 ns`), **WHS = +0.127 ns** (`THS = 0.000 ns`) against an 11.000 ns (**90.9 MHz**) clock constraint (**~100.0 MHz** effective Fmax based on 9.998 ns critical path).
+* **Compact Footprint & Power**: **1,043 Slice LUTs** (1.65%), **603 Slice Registers** (0.48%), and **17.0 mW** vectorless dynamic power estimate (post-route OOC).
 
 ---
 
-## 🏗️ Architecture & Pipeline Diagram
-
-The core implements the **RV32I Base Integer Instruction Set** via a 5-stage pipeline: Instruction Fetch (IF), Instruction Decode (ID), Execute (EX), Memory (MEM), and Writeback (WB).
+## Architecture & Pipeline Diagram
 
 ```mermaid
 flowchart LR
@@ -37,7 +39,6 @@ flowchart LR
         WMUX[WB Mux]
     end
 
-    %% Flow
     IM -- IF/ID --> RF
     RF -- ID/EX --> MUX
     ALU -- EX/MEM --> DM
@@ -45,77 +46,67 @@ flowchart LR
     DM -- MEM/WB --> WMUX
     WMUX -- Write Data --> RF
 
-    %% Feedback Paths
     MEM -. Fwd Data .-> MUX
     WB -. Fwd Data .-> MUX
     BR -. PC Redirect .-> PC
 ```
 
 ### Architectural Features
-* **Data Forwarding (Bypassing)**: Routes data from the `MEM` or `WB` stages back to the `EX` stage, resolving RAW data hazards without stalling.
-* **Load-Use Interlocking**: Hardware detects load-use dependencies and injects a 1-cycle stall bubble when necessary.
-* **Deferred Branch Resolution**: Branch target calculation and condition evaluation (`beq`, `bne`, etc.) are placed in the `MEM` stage. This incurs a 3-cycle flush penalty on taken branches, but breaks the critical path associated with `EX`-stage branch resolution.
-* **Operand Isolation**: ALU inputs are clamped to `0` via an `alu_en` signal during memory operations or stalls to reduce dynamic switching power.
+* **Data Forwarding (Bypassing)**: Routes results from `MEM` or `WB` back to `EX`, with `MEM` taking priority on double hazards.
+* **Load-Use Interlocking**: Detects `lw`-to-use dependencies and inserts a 1-cycle bubble while allowing `pc_redirect` to override `stall`.
+* **Deferred Branch Resolution**: Evaluates branch redirect in `MEM` stage (3-cycle flush penalty on taken branches) to break the `EX`-stage critical path.
+* **Operand Isolation**: Clamps ALU inputs to `0` via `alu_en` during `LUI`, `AUIPC`, `JAL`, and pipeline bubbles (not memory operations, which use the ALU for address generation).
 
 ---
 
-## 📊 Synthesis & Performance Metrics
-The design was synthesized Out-Of-Context (OOC) using **Vivado 2025.2** to evaluate the core logic footprint independently of external block RAM and I/O routing. Official Vivado `.rpt` files are available in the `reports/` directory.
+## Synthesis & Implementation Metrics
+Synthesized and implemented Out-Of-Context (OOC) using **Vivado 2025.2** on Xilinx Artix-7 (`xc7a100tcsg324-1`). All fresh `.rpt` files are in `reports/`.
 
-| Metric | Result | Target Device |
-| :--- | :--- | :--- |
-| **Maximum Frequency** | 91.90 MHz (10.881 ns Path) | Xilinx Artix-7 (`xc7a100tcsg324-1`) |
-| **Setup Slack (WNS)** | +0.119 ns (Clean) | Target Constraint: 11.00 ns |
-| **Hold Slack (WHS)** | +0.051 ns (Clean) | Target Constraint: 11.00 ns |
-| **Logic Utilization** | 951 Slice LUTs | Artix-7 |
-| **Register Utilization** | 635 Slice Registers | Artix-7 |
-| **Dynamic Power** | 35.0 mW | Artix-7 |
-
----
-
-## 🔬 Simulation Waveforms
-
-The testbench output below demonstrates the core's ability to natively handle complex pipeline hazards and memory interactions.
-
-### 1. Load-Use Hazard Interlocking
-This trace shows a `lw` (Load Word) instruction executing. Notice how `MemRead_mem` pulses high, and the memory returns the sentinel value `deadbeef`. The Hazard Unit correctly detects that the following instruction depends on this load, stalling the Fetch and Decode stages to safely absorb the data.
-![Load-Use Hazard Waveform](waveform_load_use.png)
-
-### 2. Final Execution & Test Verification
-At the end of the simulation, the CPU executes the final `sw` (Store Word) instruction. `MemWrite_mem` asserts high, writing the payload `00000001` to memory address `00000ffc`. On the very next cycle, the testbench confirms functional correctness by asserting `test_result = 00000001` (Test Passed).
-![Final Execution Waveform](waveform_end.png)
+| Metric | Post-Synth (`timing.rpt`) | Post-Route (`timing_impl.rpt` / `util_impl.rpt` / `power_impl.rpt`) | Target Constraint |
+| :--- | :--- | :--- | :--- |
+| **Target Clock** | 90.91 MHz (11.000 ns) | 90.91 MHz (11.000 ns) | `constraints.xdc` |
+| **Setup Slack (WNS)** | +1.872 ns | +1.002 ns (9.998 ns path, **~100.0 MHz** Fmax) | 0 failing endpoints |
+| **Hold Slack (WHS)** | +0.266 ns | +0.127 ns | 0 failing endpoints |
+| **Slice LUTs** | — | 1,043 (1.65%) | `xc7a100tcsg324-1` |
+| **Slice Registers** | — | 603 (0.48%) | `xc7a100tcsg324-1` |
+| **Dynamic Power (Vectorless)** | — | 17.0 mW (Total: 101 mW, Static: 84 mW) | OOC estimate |
 
 ---
 
-## ⚠️ Scope & Known Limitations
-This project focuses specifically on the base integer pipeline. It does **not** implement:
-* **Exceptions or Interrupts**: No CSR (Control and Status Register) support.
-* **M-Extension**: Hardware multiplication and division are not implemented.
-* **C-Extension**: Compressed 16-bit instructions are not supported.
-* **Compliance Testing**: While the core executes a custom assembly test suite correctly, it has not been run against the official RISC-V RV32I compliance test suite.
-
-## 🔮 Future Work
-* Integrate the official RISC-V compliance test framework to formally verify edge cases.
-* Replace the behavioral memory models with an industry-standard AXI4-Lite memory interface.
-* Implement CSRs and exception handling to support timer interrupts.
-* Pipeline a hardware multiplier to support the RV32M extension.
+## Scope & Known Limitations
+* **No CSRs / Exceptions / Interrupts**
+* **No M-extension or C-extension**
+* **No `FENCE`, `ECALL`, `EBREAK`** (37 of 40 RV32I instructions implemented and tested)
+* **No official `riscv-arch-test` / Spike lockstep run yet** (verified via custom 58-check self-checking suite generated by `tests/gen_rv32i_tests.py`)
+* **Vectorless power estimate** (not SAIF-annotated against a benchmark workload)
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 ```text
-├── rv32i_core.v        # Main RTL containing the 5-stage pipeline and hazard units
-├── tb_rv32i_core.v     # Testbench containing simulation checks and memory instantiation
-├── imem.mem            # Hex payload for Instruction Memory (Assembly Test Suite)
-├── dmem.mem            # Hex payload for Data Memory
-├── constraints.xdc     # Timing constraints for Vivado Synthesis (118.7 MHz)
-├── reports/            # Official Vivado synthesis reports (timing.rpt, util.rpt, power.rpt)
-└── README.md           # Project documentation
+├── rv32i_core.v          # Synthesizable 5-stage pipeline core
+├── instr_mem.v           # Simulation instruction memory
+├── data_mem.v            # Simulation data memory (with 0x0FFC test-pass sink)
+├── tb_rv32i_core.v       # Self-checking testbench (fails via $fatal on mismatch)
+├── tests/
+│   └── gen_rv32i_tests.py # Python RV32I assembler generating the 58-check imem.mem
+├── imem.mem              # Generated 279-instruction verification payload
+├── dmem.mem              # Initial data memory payload
+├── constraints.xdc       # Vivado timing constraint (11.000 ns / 90.9 MHz)
+├── run_vivado.tcl        # Reproducible Vivado OOC synth + impl + report script
+├── reports/              # Fresh Vivado 2025.2 reports (timing, util, power)
+└── README.md             # Project documentation
 ```
 
-## 🚀 How to Run & Simulate
-1. Open Xilinx Vivado and create a new RTL Project targeting your FPGA.
-2. Add `rv32i_core.v` as a Design Source.
-3. Add `tb_rv32i_core.v`, `imem.mem`, and `dmem.mem` as Simulation Sources.
-4. Add `constraints.xdc` to the Constraints.
-5. Run Behavioral Simulation. The testbench verifies execution flow and prints completion status to the TCL console.
+## How to Run & Simulate
+```bash
+# Regenerate self-checking RV32I test program
+python tests/gen_rv32i_tests.py
+
+# Compile and simulate with Icarus Verilog
+iverilog -o sim_rv32i.vvp rv32i_core.v instr_mem.v data_mem.v tb_rv32i_core.v
+vvp sim_rv32i.vvp
+
+# Re-run Vivado OOC synthesis & implementation
+vivado -mode batch -nojournal -nolog -source run_vivado.tcl
+```

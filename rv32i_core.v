@@ -13,15 +13,6 @@ module pc_reg(
     end
 endmodule
 
-module instr_mem(
-    input [31:0] addr,
-    output [31:0] instr
-);
-    reg [31:0] ram [0:1023];
-    initial $readmemh("imem.mem", ram);
-    assign instr = ram[addr[11:2]];
-endmodule
-
 module if_id_reg(
     input clk,
     input rst,
@@ -205,28 +196,23 @@ endmodule
 module alu(
     input [31:0] a, b,
     input [3:0] alu_ctrl,
-    input alu_en,
     output reg [31:0] result
 );
     wire signed [31:0] sa = a;
     wire signed [31:0] sb = b;
-    
-    // Operand isolation for power optimization
-    wire [31:0] op_a = alu_en ? a : 32'd0;
-    wire [31:0] op_b = alu_en ? b : 32'd0;
-    
+
     always @(*) begin
-        case(alu_ctrl)
-            4'b0000: result = op_a + op_b; // ADD
-            4'b1000: result = op_a - op_b; // SUB
-            4'b0001: result = op_a << op_b[4:0]; // SLL
-            4'b0010: result = (sa < sb) ? 32'd1 : 32'd0; // SLT
-            4'b0011: result = (op_a < op_b) ? 32'd1 : 32'd0; // SLTU
-            4'b0100: result = op_a ^ op_b; // XOR
-            4'b0101: result = op_a >> op_b[4:0]; // SRL
-            4'b1101: result = sa >>> op_b[4:0]; // SRA
-            4'b0110: result = op_a | op_b; // OR
-            4'b0111: result = op_a & op_b; // AND
+        case (alu_ctrl)
+            4'b0000: result = a + b;                   // ADD
+            4'b0001: result = a - b;                   // SUB
+            4'b0010: result = a << b[4:0];             // SLL
+            4'b0011: result = (sa < sb) ? 32'd1 : 32'd0; // SLT
+            4'b0100: result = (a < b) ? 32'd1 : 32'd0;   // SLTU
+            4'b0101: result = a ^ b;                   // XOR
+            4'b0110: result = a >> b[4:0];             // SRL
+            4'b0111: result = sa >>> b[4:0];           // SRA
+            4'b1000: result = a | b;                   // OR
+            4'b1001: result = a & b;                   // AND
             default: result = 32'd0;
         endcase
     end
@@ -340,78 +326,6 @@ module ex_mem_reg(
     end
 endmodule
 
-module data_mem(
-    input clk,
-    input [31:0] addr,
-    input [31:0] write_data,
-    input mem_write,
-    input mem_read,
-    input [2:0] funct3,
-    output reg [31:0] read_data,
-    output reg [31:0] test_result
-);
-    reg [31:0] ram [0:1023];
-    initial begin
-        $readmemh("dmem.mem", ram);
-        test_result = 32'd0;
-    end
-    
-    wire [29:0] word_addr = addr[31:2];
-    
-    always @(posedge clk) begin
-        if (mem_write) begin
-            if (addr == 32'h00000FFC) begin
-                test_result <= write_data;
-            end else begin
-                case(funct3[1:0])
-                    2'b00: begin
-                        if (addr[1:0] == 2'b00) ram[word_addr][7:0]   <= write_data[7:0];
-                        if (addr[1:0] == 2'b01) ram[word_addr][15:8]  <= write_data[7:0];
-                        if (addr[1:0] == 2'b10) ram[word_addr][23:16] <= write_data[7:0];
-                        if (addr[1:0] == 2'b11) ram[word_addr][31:24] <= write_data[7:0];
-                    end
-                    2'b01: begin
-                        if (addr[1] == 1'b0) ram[word_addr][15:0]  <= write_data[15:0];
-                        if (addr[1] == 1'b1) ram[word_addr][31:16] <= write_data[15:0];
-                    end
-                    2'b10: ram[word_addr] <= write_data;
-                endcase
-            end
-        end
-    end
-    
-    always @(*) begin
-        if (mem_read) begin
-            case(funct3)
-                3'b000: begin
-                    if (addr[1:0] == 2'b00) read_data = {{24{ram[word_addr][7]}}, ram[word_addr][7:0]};
-                    else if (addr[1:0] == 2'b01) read_data = {{24{ram[word_addr][15]}}, ram[word_addr][15:8]};
-                    else if (addr[1:0] == 2'b10) read_data = {{24{ram[word_addr][23]}}, ram[word_addr][23:16]};
-                    else read_data = {{24{ram[word_addr][31]}}, ram[word_addr][31:24]};
-                end
-                3'b001: begin
-                    if (addr[1] == 1'b0) read_data = {{16{ram[word_addr][15]}}, ram[word_addr][15:0]};
-                    else read_data = {{16{ram[word_addr][31]}}, ram[word_addr][31:16]};
-                end
-                3'b010: read_data = ram[word_addr];
-                3'b100: begin
-                    if (addr[1:0] == 2'b00) read_data = {24'd0, ram[word_addr][7:0]};
-                    else if (addr[1:0] == 2'b01) read_data = {24'd0, ram[word_addr][15:8]};
-                    else if (addr[1:0] == 2'b10) read_data = {24'd0, ram[word_addr][23:16]};
-                    else read_data = {24'd0, ram[word_addr][31:24]};
-                end
-                3'b101: begin
-                    if (addr[1] == 1'b0) read_data = {16'd0, ram[word_addr][15:0]};
-                    else read_data = {16'd0, ram[word_addr][31:16]};
-                end
-                default: read_data = 32'd0;
-            endcase
-        end else begin
-            read_data = 32'd0;
-        end
-    end
-endmodule
-
 module mem_wb_reg(
     input clk, input rst,
     input [31:0] alu_result_in, input [31:0] mem_read_data_in, input [31:0] pc_plus4_in,
@@ -478,7 +392,7 @@ module rv32i_core(
     assign pc_next = pc_redirect ? redirect_target : pc_plus4_if;
     
     pc_reg PC(
-        .clk(clk), .rst(rst), .stall(stall), .pc_next(pc_next), .pc(pc_if)
+        .clk(clk), .rst(rst), .stall(stall && !pc_redirect), .pc_next(pc_next), .pc(pc_if)
     );
     
     // Decode
@@ -575,7 +489,7 @@ module rv32i_core(
     
     alu ALU(
         .a(alu_in_a), .b(alu_in_b), .alu_ctrl(ALUCtrl_ex),
-        .alu_en(ALUEn_ex), .result(alu_result_ex)
+        .result(alu_result_ex)
     );
     
     wire [31:0] pc_target_ex;

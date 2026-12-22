@@ -1,9 +1,9 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Sat Sep 12 19:12:27 2026
+| Date         : Tue Dec 22 19:35:30 2026
 | Host         : Lap running 64-bit major release  (build 9200)
-| Command      : report_utilization -file util.rpt
+| Command      : report_utilization -file reports/util.rpt
 | Design       : rv32i_core
 | Device       : xc7a100tcsg324-1
 | Speed File   : -1
@@ -31,13 +31,13 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*                | 1030 |     0 |          0 |     63400 |  1.62 |
-|   LUT as Logic             |  982 |     0 |          0 |     63400 |  1.55 |
+| Slice LUTs*                | 1053 |     0 |          0 |     63400 |  1.66 |
+|   LUT as Logic             | 1005 |     0 |          0 |     63400 |  1.59 |
 |   LUT as Memory            |   48 |     0 |          0 |     19000 |  0.25 |
 |     LUT as Distributed RAM |   48 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
-| Slice Registers            |  604 |     0 |          0 |    126800 |  0.48 |
-|   Register as Flip Flop    |  604 |     0 |          0 |    126800 |  0.48 |
+| Slice Registers            |  603 |     0 |          0 |    126800 |  0.48 |
+|   Register as Flip Flop    |  603 |     0 |          0 |    126800 |  0.48 |
 |   Register as Latch        |    0 |     0 |          0 |    126800 |  0.00 |
 | F7 Muxes                   |    0 |     0 |          0 |     31700 |  0.00 |
 | F8 Muxes                   |    0 |     0 |          0 |     15850 |  0.00 |
@@ -64,7 +64,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 3     |          Yes |         Set |            - |
-| 601   |          Yes |       Reset |            - |
+| 600   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -84,12 +84,11 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 3. DSP
 ------
 
-+----------------+------+-------+------------+-----------+-------+
-|    Site Type   | Used | Fixed | Prohibited | Available | Util% |
-+----------------+------+-------+------------+-----------+-------+
-| DSPs           |    2 |     0 |          0 |       240 |  0.83 |
-|   DSP48E1 only |    2 |       |            |           |       |
-+----------------+------+-------+------------+-----------+-------+
++-----------+------+-------+------------+-----------+-------+
+| Site Type | Used | Fixed | Prohibited | Available | Util% |
++-----------+------+-------+------------+-----------+-------+
+| DSPs      |    0 |     0 |          0 |       240 |  0.00 |
++-----------+------+-------+------------+-----------+-------+
 
 
 4. IO and GT Specific
@@ -154,18 +153,17 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     |  601 |        Flop & Latch |
-| LUT6     |  566 |                 LUT |
-| LUT4     |  236 |                 LUT |
-| LUT5     |  152 |                 LUT |
-| LUT3     |   94 |                 LUT |
+| FDRE     |  600 |        Flop & Latch |
+| LUT6     |  513 |                 LUT |
+| LUT4     |  252 |                 LUT |
+| LUT2     |  230 |                 LUT |
+| LUT5     |  136 |                 LUT |
 | RAMD32   |   68 |  Distributed Memory |
-| CARRY4   |   50 |          CarryLogic |
-| LUT2     |   44 |                 LUT |
+| CARRY4   |   66 |          CarryLogic |
+| LUT3     |   46 |                 LUT |
 | RAMS32   |   20 |  Distributed Memory |
 | FDSE     |    3 |        Flop & Latch |
 | LUT1     |    2 |                 LUT |
-| DSP48E1  |    2 |    Block Arithmetic |
 +----------+------+---------------------+
 
 
