@@ -8,7 +8,7 @@
 //   0x2000_0000 - 0x2000_0FFF : 4x4 INT8 sparse systolic accelerator (AXI4-Lite)
 //   All other addresses       : SLVERR (2'b10)
 module rv32i_soc #(
-    parameter        BRANCH_IN_EX = 1,
+    parameter        BRANCH_IN_EX = 0,
     parameter        FIX_LOAD_USE = 1,
     parameter        INIT_FILE    = ""
 )(

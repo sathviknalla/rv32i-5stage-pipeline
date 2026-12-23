@@ -12,7 +12,7 @@
 module rv32i_core_bus #(
     parameter [31:0] RESET_PC     = 32'h8000_0000,
     parameter        FIX_LOAD_USE = 1,
-    parameter        BRANCH_IN_EX = 1
+    parameter        BRANCH_IN_EX = 0
 )(
     input  wire        clk,
     input  wire        rst,

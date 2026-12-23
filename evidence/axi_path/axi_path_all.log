@@ -1,0 +1,13 @@
+DIRECTED_58 AXI BEX=0: AXI_DONE PASS cycles=2066 retired=260 proto_errs=0 im_err=0 dm_err=0 tohost=0x00000001
+AXI_LOCKSTEP BEX=0: 500/500 PASS (140309 insns, 0 mismatches, 0 proto errs)
+AXI_ACT4 BEX=0: 38/38 PASS (1 SKIP: I-fence-00), 9706 sig words
+COVERAGE BEX=0: 57/57 (100.00%) holes=[]
+DIRECTED_58 AXI BEX=1: AXI_DONE PASS cycles=2010 retired=260 proto_errs=0 im_err=0 dm_err=0 tohost=0x00000001
+AXI_LOCKSTEP BEX=1: 500/500 PASS (140309 insns, 0 mismatches, 0 proto errs)
+AXI_ACT4 BEX=1: 38/38 PASS (1 SKIP: I-fence-00), 9706 sig words
+COVERAGE BEX=1: 57/57 (100.00%) holes=[]
+Traceback (most recent call last):
+  File "<stdin>", line 228, in <module>
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/axi_path_h0x7j2uu/obj_soc_bex0/Vrv32i_soc', '/tmp/axi_path_h0x7j2uu/demo.bin', '8000fff0', '80000000']' returned non-zero exit status 1.
