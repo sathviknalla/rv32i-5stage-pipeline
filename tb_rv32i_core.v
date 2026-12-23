@@ -11,6 +11,11 @@ module tb_rv32i_core();
     wire MemWrite_mem, MemRead_mem;
     wire [2:0] funct3_mem;
     wire [31:0] mem_read_data_mem;
+    wire commit_valid;
+    wire [31:0] commit_pc, commit_instr, commit_rd_data;
+    wire [4:0]  commit_rd;
+    wire [31:0] commit_mem_addr, commit_mem_wdata;
+    wire [3:0]  commit_mem_wmask;
 
     integer cycle_count;
 
@@ -34,7 +39,15 @@ module tb_rv32i_core();
         .MemWrite_mem(MemWrite_mem),
         .MemRead_mem(MemRead_mem),
         .funct3_mem(funct3_mem),
-        .mem_read_data_mem(mem_read_data_mem)
+        .mem_read_data_mem(mem_read_data_mem),
+        .commit_valid(commit_valid),
+        .commit_pc(commit_pc),
+        .commit_instr(commit_instr),
+        .commit_rd(commit_rd),
+        .commit_rd_data(commit_rd_data),
+        .commit_mem_addr(commit_mem_addr),
+        .commit_mem_wdata(commit_mem_wdata),
+        .commit_mem_wmask(commit_mem_wmask)
     );
 
     always #5 clk = ~clk;

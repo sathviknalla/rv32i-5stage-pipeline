@@ -1,6 +1,8 @@
 `timescale 1ns / 1ps
 
-module pc_reg(
+module pc_reg #(
+    parameter [31:0] RESET_PC = 32'h0000_0000
+)(
     input clk,
     input rst,
     input stall,
@@ -8,7 +10,7 @@ module pc_reg(
     output reg [31:0] pc
 );
     always @(posedge clk) begin
-        if (rst) pc <= 32'h0000_0000;
+        if (rst) pc <= RESET_PC;
         else if (!stall) pc <= pc_next;
     end
 endmodule
@@ -20,16 +22,20 @@ module if_id_reg(
     input flush,
     input [31:0] pc_in,
     input [31:0] instr_in,
+    input valid_in,
     output reg [31:0] pc_out,
-    output reg [31:0] instr_out
+    output reg [31:0] instr_out,
+    output reg valid_out
 );
     always @(posedge clk) begin
         if (rst || flush) begin
             pc_out <= 32'd0;
             instr_out <= 32'h00000013; // NOP
+            valid_out <= 1'b0;
         end else if (!stall) begin
             pc_out <= pc_in;
             instr_out <= instr_in;
+            valid_out <= valid_in;
         end
     end
 endmodule
@@ -161,6 +167,8 @@ module id_ex_reg(
     input clk, input rst, input flush,
     
     input [31:0] pc_in,
+    input [31:0] instr_in,
+    input valid_in,
     input [31:0] rs1_data_in, input [31:0] rs2_data_in,
     input [31:0] imm_ext_in,
     input [4:0] rs1_addr_in, input [4:0] rs2_addr_in, input [4:0] rd_addr_in,
@@ -170,6 +178,8 @@ module id_ex_reg(
     input [3:0] ALUCtrl_in, input ALUEn_in,
     
     output reg [31:0] pc_out,
+    output reg [31:0] instr_out,
+    output reg valid_out,
     output reg [31:0] rs1_data_out, output reg [31:0] rs2_data_out,
     output reg [31:0] imm_ext_out,
     output reg [4:0] rs1_addr_out, output reg [4:0] rs2_addr_out, output reg [4:0] rd_addr_out,
@@ -180,12 +190,14 @@ module id_ex_reg(
 );
     always @(posedge clk) begin
         if (rst || flush) begin
-            pc_out <= 0; rs1_data_out <= 0; rs2_data_out <= 0; imm_ext_out <= 0;
+            pc_out <= 0; instr_out <= 32'h00000013; valid_out <= 1'b0;
+            rs1_data_out <= 0; rs2_data_out <= 0; imm_ext_out <= 0;
             rs1_addr_out <= 0; rs2_addr_out <= 0; rd_addr_out <= 0; funct3_out <= 0;
             RegWrite_out <= 0; ALUSrc_out <= 0; MemRead_out <= 0; MemWrite_out <= 0;
             ResultSrc_out <= 0; Branch_out <= 0; Jump_out <= 0; ALUCtrl_out <= 0; ALUEn_out <= 0;
         end else begin
-            pc_out <= pc_in; rs1_data_out <= rs1_data_in; rs2_data_out <= rs2_data_in; imm_ext_out <= imm_ext_in;
+            pc_out <= pc_in; instr_out <= instr_in; valid_out <= valid_in;
+            rs1_data_out <= rs1_data_in; rs2_data_out <= rs2_data_in; imm_ext_out <= imm_ext_in;
             rs1_addr_out <= rs1_addr_in; rs2_addr_out <= rs2_addr_in; rd_addr_out <= rd_addr_in; funct3_out <= funct3_in;
             RegWrite_out <= RegWrite_in; ALUSrc_out <= ALUSrc_in; MemRead_out <= MemRead_in; MemWrite_out <= MemWrite_in;
             ResultSrc_out <= ResultSrc_in; Branch_out <= Branch_in; Jump_out <= Jump_in; ALUCtrl_out <= ALUCtrl_in; ALUEn_out <= ALUEn_in;
@@ -288,6 +300,7 @@ endmodule
 
 module ex_mem_reg(
     input clk, rst, flush,
+    input [31:0] pc_in, input [31:0] instr_in, input valid_in,
     input [31:0] alu_result_in, pc_target_in, pc_plus4_in,
     input [31:0] write_data_in, imm_ext_in,
     input [4:0] rd_addr_in,
@@ -298,6 +311,7 @@ module ex_mem_reg(
     input Branch_in, Jump_in, ALUSrc_in,
     input cond_in,
     
+    output reg [31:0] pc_out, output reg [31:0] instr_out, output reg valid_out,
     output reg [31:0] alu_result_out, pc_target_out, pc_plus4_out,
     output reg [31:0] write_data_out, imm_ext_out,
     output reg [4:0] rd_addr_out,
@@ -309,6 +323,7 @@ module ex_mem_reg(
 );
     always @(posedge clk) begin
         if (rst || flush) begin
+            pc_out <= 0; instr_out <= 32'h00000013; valid_out <= 1'b0;
             alu_result_out <= 0; pc_target_out <= 0; pc_plus4_out <= 0;
             write_data_out <= 0; imm_ext_out <= 0;
             rd_addr_out <= 0;
@@ -316,6 +331,7 @@ module ex_mem_reg(
             ResultSrc_out <= 0; funct3_out <= 0;
             Branch_out <= 0; Jump_out <= 0; ALUSrc_out <= 0; cond_out <= 0;
         end else begin
+            pc_out <= pc_in; instr_out <= instr_in; valid_out <= valid_in;
             alu_result_out <= alu_result_in; pc_target_out <= pc_target_in; pc_plus4_out <= pc_plus4_in;
             write_data_out <= write_data_in; imm_ext_out <= imm_ext_in;
             rd_addr_out <= rd_addr_in;
@@ -328,20 +344,28 @@ endmodule
 
 module mem_wb_reg(
     input clk, input rst,
+    input [31:0] pc_in, input [31:0] instr_in, input valid_in,
+    input [31:0] mem_addr_in, input [31:0] mem_wdata_in, input [3:0] mem_wmask_in,
     input [31:0] alu_result_in, input [31:0] mem_read_data_in, input [31:0] pc_plus4_in,
     input [31:0] pc_target_in, input [31:0] imm_ext_in, input [4:0] rd_addr_in,
     input RegWrite_in, input [2:0] ResultSrc_in,
     
+    output reg [31:0] pc_out, output reg [31:0] instr_out, output reg valid_out,
+    output reg [31:0] mem_addr_out, output reg [31:0] mem_wdata_out, output reg [3:0] mem_wmask_out,
     output reg [31:0] alu_result_out, output reg [31:0] mem_read_data_out, output reg [31:0] pc_plus4_out,
     output reg [31:0] pc_target_out, output reg [31:0] imm_ext_out, output reg [4:0] rd_addr_out,
     output reg RegWrite_out, output reg [2:0] ResultSrc_out
 );
     always @(posedge clk) begin
         if (rst) begin
+            pc_out <= 0; instr_out <= 32'h00000013; valid_out <= 1'b0;
+            mem_addr_out <= 0; mem_wdata_out <= 0; mem_wmask_out <= 4'b0000;
             alu_result_out <= 0; mem_read_data_out <= 0; pc_plus4_out <= 0;
             pc_target_out <= 0; imm_ext_out <= 0; rd_addr_out <= 0;
             RegWrite_out <= 0; ResultSrc_out <= 0;
         end else begin
+            pc_out <= pc_in; instr_out <= instr_in; valid_out <= valid_in;
+            mem_addr_out <= mem_addr_in; mem_wdata_out <= mem_wdata_in; mem_wmask_out <= mem_wmask_in;
             alu_result_out <= alu_result_in; mem_read_data_out <= mem_read_data_in; pc_plus4_out <= pc_plus4_in;
             pc_target_out <= pc_target_in; imm_ext_out <= imm_ext_in; rd_addr_out <= rd_addr_in;
             RegWrite_out <= RegWrite_in; ResultSrc_out <= ResultSrc_in;
@@ -370,7 +394,9 @@ module wb_mux(
     end
 endmodule
 
-module rv32i_core(
+module rv32i_core #(
+    parameter [31:0] RESET_PC = 32'h0000_0000
+)(
     input clk, rst,
     // Instruction Memory Interface
     output [31:0] pc_if,
@@ -381,7 +407,16 @@ module rv32i_core(
     output MemWrite_mem,
     output MemRead_mem,
     output [2:0] funct3_mem,
-    input [31:0] mem_read_data_mem
+    input [31:0] mem_read_data_mem,
+    // Commit Trace Interface (for Spike lockstep verification)
+    output commit_valid,
+    output [31:0] commit_pc,
+    output [31:0] commit_instr,
+    output [4:0]  commit_rd,
+    output [31:0] commit_rd_data,
+    output [31:0] commit_mem_addr,
+    output [31:0] commit_mem_wdata,
+    output [3:0]  commit_mem_wmask
 );
     // Fetch
     wire [31:0] pc_next;
@@ -391,16 +426,17 @@ module rv32i_core(
     wire [31:0] pc_plus4_if = pc_if + 32'd4;
     assign pc_next = pc_redirect ? redirect_target : pc_plus4_if;
     
-    pc_reg PC(
+    pc_reg #(.RESET_PC(RESET_PC)) PC(
         .clk(clk), .rst(rst), .stall(stall && !pc_redirect), .pc_next(pc_next), .pc(pc_if)
     );
     
     // Decode
     wire [31:0] pc_id, instr_id;
+    wire valid_id;
     if_id_reg IF_ID(
         .clk(clk), .rst(rst), .stall(stall), .flush(pc_redirect),
-        .pc_in(pc_if), .instr_in(instr_if),
-        .pc_out(pc_id), .instr_out(instr_id)
+        .pc_in(pc_if), .instr_in(instr_if), .valid_in(!rst && !pc_redirect),
+        .pc_out(pc_id), .instr_out(instr_id), .valid_out(valid_id)
     );
     
     wire [4:0] rs1_addr_id = instr_id[19:15];
@@ -434,7 +470,8 @@ module rv32i_core(
     );
     
     // Execute
-    wire [31:0] pc_ex, rs1_data_ex, rs2_data_ex, imm_ext_ex;
+    wire [31:0] pc_ex, instr_ex, rs1_data_ex, rs2_data_ex, imm_ext_ex;
+    wire valid_ex;
     wire [4:0] rs1_addr_ex, rs2_addr_ex, rd_addr_ex;
     wire [2:0] funct3_ex, ResultSrc_ex;
     wire RegWrite_ex, ALUSrc_ex, MemRead_ex, MemWrite_ex, Branch_ex, Jump_ex, ALUEn_ex;
@@ -442,12 +479,14 @@ module rv32i_core(
     
     id_ex_reg ID_EX(
         .clk(clk), .rst(rst), .flush(flush_id_ex || pc_redirect),
-        .pc_in(pc_id), .rs1_data_in(rs1_data_id), .rs2_data_in(rs2_data_id), .imm_ext_in(imm_ext_id),
+        .pc_in(pc_id), .instr_in(instr_id), .valid_in(valid_id),
+        .rs1_data_in(rs1_data_id), .rs2_data_in(rs2_data_id), .imm_ext_in(imm_ext_id),
         .rs1_addr_in(rs1_addr_id), .rs2_addr_in(rs2_addr_id), .rd_addr_in(rd_addr_id), .funct3_in(instr_id[14:12]),
         .RegWrite_in(RegWrite_id), .ALUSrc_in(ALUSrc_id), .MemRead_in(MemRead_id), .MemWrite_in(MemWrite_id),
         .ResultSrc_in(ResultSrc_id), .Branch_in(Branch_id), .Jump_in(Jump_id), .ALUCtrl_in(ALUCtrl_id), .ALUEn_in(ALUEn_id),
         
-        .pc_out(pc_ex), .rs1_data_out(rs1_data_ex), .rs2_data_out(rs2_data_ex), .imm_ext_out(imm_ext_ex),
+        .pc_out(pc_ex), .instr_out(instr_ex), .valid_out(valid_ex),
+        .rs1_data_out(rs1_data_ex), .rs2_data_out(rs2_data_ex), .imm_ext_out(imm_ext_ex),
         .rs1_addr_out(rs1_addr_ex), .rs2_addr_out(rs2_addr_ex), .rd_addr_out(rd_addr_ex), .funct3_out(funct3_ex),
         .RegWrite_out(RegWrite_ex), .ALUSrc_out(ALUSrc_ex), .MemRead_out(MemRead_ex), .MemWrite_out(MemWrite_ex),
         .ResultSrc_out(ResultSrc_ex), .Branch_out(Branch_ex), .Jump_out(Jump_ex), .ALUCtrl_out(ALUCtrl_ex), .ALUEn_out(ALUEn_ex)
@@ -502,17 +541,21 @@ module rv32i_core(
     branch_resolve BR(.branch_type(funct3_ex), .a(src_a), .b(src_b), .cond(cond));
     
     // Memory
+    wire [31:0] pc_mem, instr_mem;
+    wire valid_mem;
     wire RegWrite_mem;
     wire [4:0] rd_addr_mem;
     wire Branch_mem, Jump_mem, ALUSrc_mem, cond_mem;
     
     ex_mem_reg EX_MEM(
         .clk(clk), .rst(rst), .flush(flush_ex_mem),
+        .pc_in(pc_ex), .instr_in(instr_ex), .valid_in(valid_ex),
         .alu_result_in(alu_result_ex), .pc_target_in(pc_target_ex), .pc_plus4_in(pc_ex + 32'd4),
         .write_data_in(forwarded_rs2), .imm_ext_in(imm_ext_ex), .rd_addr_in(rd_addr_ex),
         .RegWrite_in(RegWrite_ex), .MemRead_in(MemRead_ex), .MemWrite_in(MemWrite_ex), .ResultSrc_in(ResultSrc_ex), .funct3_in(funct3_ex),
         .Branch_in(Branch_ex), .Jump_in(Jump_ex), .ALUSrc_in(ALUSrc_ex), .cond_in(cond),
         
+        .pc_out(pc_mem), .instr_out(instr_mem), .valid_out(valid_mem),
         .alu_result_out(alu_result_mem), .pc_target_out(pc_target_mem), .pc_plus4_out(pc_plus4_mem),
         .write_data_out(write_data_mem), .imm_ext_out(imm_ext_mem), .rd_addr_out(rd_addr_mem),
         .RegWrite_out(RegWrite_mem), .MemRead_out(MemRead_mem), .MemWrite_out(MemWrite_mem), .ResultSrc_out(ResultSrc_mem), .funct3_out(funct3_mem),
@@ -523,6 +566,21 @@ module rv32i_core(
     assign pc_redirect = (Branch_mem && cond_mem) || Jump_mem;
     assign redirect_target = (Jump_mem && ALUSrc_mem) ? {alu_result_mem[31:1], 1'b0} : pc_target_mem; // JALR uses ALU result
     assign flush_ex_mem = pc_redirect;
+
+    // Store byte mask for commit trace
+    reg [3:0] mem_wmask_mem;
+    always @(*) begin
+        if (!MemWrite_mem) begin
+            mem_wmask_mem = 4'b0000;
+        end else begin
+            case (funct3_mem[1:0])
+                2'b00: mem_wmask_mem = 4'b0001 << alu_result_mem[1:0];
+                2'b01: mem_wmask_mem = alu_result_mem[1] ? 4'b1100 : 4'b0011;
+                2'b10: mem_wmask_mem = 4'b1111;
+                default: mem_wmask_mem = 4'b0000;
+            endcase
+        end
+    end
     
     // DMEM instantiation removed, ports are exposed at the top level
     
@@ -532,10 +590,14 @@ module rv32i_core(
     
     mem_wb_reg MEM_WB(
         .clk(clk), .rst(rst),
+        .pc_in(pc_mem), .instr_in(instr_mem), .valid_in(valid_mem),
+        .mem_addr_in(alu_result_mem), .mem_wdata_in(write_data_mem), .mem_wmask_in(mem_wmask_mem),
         .alu_result_in(alu_result_mem), .mem_read_data_in(mem_read_data_mem), .pc_plus4_in(pc_plus4_mem),
         .pc_target_in(pc_target_mem), .imm_ext_in(imm_ext_mem), .rd_addr_in(rd_addr_mem),
         .RegWrite_in(RegWrite_mem), .ResultSrc_in(ResultSrc_mem),
         
+        .pc_out(commit_pc), .instr_out(commit_instr), .valid_out(commit_valid),
+        .mem_addr_out(commit_mem_addr), .mem_wdata_out(commit_mem_wdata), .mem_wmask_out(commit_mem_wmask),
         .alu_result_out(alu_result_wb), .mem_read_data_out(mem_read_data_wb), .pc_plus4_out(pc_plus4_wb),
         .pc_target_out(pc_target_wb), .imm_ext_out(imm_ext_wb), .rd_addr_out(rd_addr_wb),
         .RegWrite_out(reg_write_wb), .ResultSrc_out(ResultSrc_wb)
@@ -546,6 +608,9 @@ module rv32i_core(
         .pc_plus4(pc_plus4_wb), .pc_target(pc_target_wb), .imm_ext(imm_ext_wb),
         .rd_data(rd_data_wb)
     );
+
+    assign commit_rd      = (reg_write_wb && rd_addr_wb != 5'd0) ? rd_addr_wb : 5'd0;
+    assign commit_rd_data = (reg_write_wb && rd_addr_wb != 5'd0) ? rd_data_wb : 32'd0;
     
     // Forwarding and Hazards
     forward_unit FU(

@@ -1,0 +1,44 @@
+ACT4 RV32I/I SUITE SUMMARY: 38 PASS, 0 FAIL, 1 SKIP (9706 total signature words matched vs Spike)
+Reference model: Spike 1.1.1-dev (Sail not installed in this environment)
+Skipped tests:
+  - I-fence-00: FENCE instruction not implemented in rv32i_core
+---
+I-add-00          PASS   cycles=  2824  sig_words= 392
+I-addi-00         PASS   cycles=  1890  sig_words= 368
+I-and-00          PASS   cycles=  2835  sig_words= 392
+I-andi-00         PASS   cycles=  1881  sig_words= 368
+I-auipc-00        PASS   cycles=   205  sig_words=  59
+I-beq-00          PASS   cycles=  4557  sig_words= 266
+I-bge-00          PASS   cycles=  5084  sig_words= 266
+I-bgeu-00         PASS   cycles=  5098  sig_words= 266
+I-blt-00          PASS   cycles=  4952  sig_words= 266
+I-bltu-00         PASS   cycles=  4973  sig_words= 266
+I-bne-00          PASS   cycles=  5497  sig_words= 266
+I-fence-00        SKIP   cycles=     -  sig_words=   -  FENCE not implemented
+I-jal-00          PASS   cycles= 16621  sig_words= 110
+I-jalr-00         PASS   cycles=  1953  sig_words= 238
+I-lb-00           PASS   cycles=   832  sig_words= 127
+I-lbu-00          PASS   cycles=   834  sig_words= 127
+I-lh-00           PASS   cycles=   792  sig_words= 123
+I-lhu-00          PASS   cycles=   789  sig_words= 123
+I-lui-00          PASS   cycles=   202  sig_words=  59
+I-lw-00           PASS   cycles=   771  sig_words= 121
+I-nop-00          PASS   cycles=    14  sig_words=   0
+I-or-00           PASS   cycles=  2822  sig_words= 392
+I-ori-00          PASS   cycles=  1890  sig_words= 368
+I-sb-00           PASS   cycles=  1500  sig_words= 111
+I-sh-00           PASS   cycles=  1434  sig_words= 103
+I-sll-00          PASS   cycles=  2837  sig_words= 392
+I-slli-00         PASS   cycles=  1031  sig_words= 198
+I-slt-00          PASS   cycles=  2797  sig_words= 388
+I-slti-00         PASS   cycles=  1871  sig_words= 366
+I-sltiu-00        PASS   cycles=  1873  sig_words= 366
+I-sltu-00         PASS   cycles=  2799  sig_words= 388
+I-sra-00          PASS   cycles=  2822  sig_words= 392
+I-srai-00         PASS   cycles=  1033  sig_words= 198
+I-srl-00          PASS   cycles=  2835  sig_words= 392
+I-srli-00         PASS   cycles=  1033  sig_words= 198
+I-sub-00          PASS   cycles=  2824  sig_words= 392
+I-sw-00           PASS   cycles=  1398  sig_words=  99
+I-xor-00          PASS   cycles=  2833  sig_words= 392
+I-xori-00         PASS   cycles=  1883  sig_words= 368

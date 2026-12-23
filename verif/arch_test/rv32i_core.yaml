@@ -1,0 +1,13 @@
+$schema: config_schema.json#
+kind: architecture configuration
+type: fully configured
+name: rv32i_core
+description: 5-stage RV32I unprivileged core (no CSRs, no FENCE, no ECALL/EBREAK, no misaligned access)
+implemented_extensions:
+  - { name: I, version: "= 2.1" }
+params:
+  MXLEN: 32
+  PHYS_ADDR_WIDTH: 32
+  MISALIGNED_LDST: false
+  PRECISE_SYNCHRONOUS_EXCEPTIONS: false
+  NUM_PMP_ENTRIES: 0
