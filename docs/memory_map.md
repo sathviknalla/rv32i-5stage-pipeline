@@ -33,3 +33,8 @@ In `systolic_array.v` (vendored from `c5ffb2121837fe3b4cf4f48fa34fb8bb95f6edb1`)
   - Row `r`, col `c`: `C[r][c] = c_out[(r*N + c)*8 +: 8]` -> byte `c` (bits `c*8 +: 8`) of `C{r}` (`0x80 + 4*r`).
 
 Confirmed against `golden_model.py` using a non-symmetric matrix test in P4.
+
+## Operational Notes & Known Behavior
+- **`SHIFT` after `done`:** `requant_unit` is driven directly by `reg_shift` before `c_out` is registered on every clock edge. Writing `SHIFT` after `done` (before reading `C0..C3`) will re-requantize the held accumulator and change the `C` values read on the next cycle. Always read `C0..C3` before updating `SHIFT` for the next run.
+- **Bus errors:** `axi_lite_imem_master` and `axi_lite_dmem_master` latch `SLVERR`/`DECERR` into sticky top-level flags (`imem_bus_error`, `dmem_bus_error`). The RV32I core does not implement machine-mode traps/CSRs, so it ignores bus errors internally.
+- **Pinned tool/repo versions:** `riscv-arch-test` commit `162ce24d5e28c3f289ab9e044f7890c016a85d25`, `coremark` commit `96a71e474305e2ba177bcc5427a46f5429582bc8`, `Verilator 4.038`, `Icarus Verilog 11.0`, `riscv64-unknown-elf-gcc 10.2.0`, `Spike 1.1.1-dev`, `cocotb 1.9.2`, `cocotbext-axi 0.1.24`.

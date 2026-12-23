@@ -66,8 +66,9 @@ int main(int argc, char** argv) {
                    (unsigned long long)dw,
                    th,
                    (int)top->imem_bus_error, (int)top->dmem_bus_error);
+            int ok = (th == 1 && !top->imem_bus_error && !top->dmem_bus_error) ? 0 : 1;
             delete top;
-            return (th == 1 && !top->imem_bus_error && !top->dmem_bus_error) ? 0 : 1;
+            return ok;
         }
     }
     fprintf(stderr, "SOC_TIMEOUT after %llu cycles pc=0x%08x im_st=%d dm_st=%d im_err=%d dmem_err=%d dmem_addr=0x%08x dmem_valid=%d dmem_we=%d\n",

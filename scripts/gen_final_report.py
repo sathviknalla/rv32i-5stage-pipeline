@@ -37,8 +37,10 @@ def main():
     l1 = re.search(r"AXI_LOCKSTEP BEX=1: (.*)", axi_log).group(1).strip()
     a0 = re.search(r"AXI_ACT4 BEX=0: (.*)", axi_log).group(1).strip()
     a1 = re.search(r"AXI_ACT4 BEX=1: (.*)", axi_log).group(1).strip()
-    c0 = re.search(r"COVERAGE BEX=0: (.*)", axi_log).group(1).strip()
-    c1 = re.search(r"COVERAGE BEX=1: (.*)", axi_log).group(1).strip()
+    c0_txt = read(RV / "evidence/axi_path/coverage_bex0.txt")
+    c1_txt = read(RV / "evidence/axi_path/coverage_bex1.txt")
+    c0 = re.search(r"COVERAGE TOTAL: (.*)", c0_txt).group(1).strip()
+    c1 = re.search(r"COVERAGE TOTAL: (.*)", c1_txt).group(1).strip()
 
     sd0 = read(RV / "evidence/axi_path/soc_demo_bex0.log")
     m_sd0 = re.search(r"mats=(\d+) mismatches=(\d+) sw_cyc=(\d+) hw_cyc=(\d+) sa_run_cyc=(\d+) speedup_x100=(\d+)", sd0)
@@ -92,8 +94,7 @@ def main():
         "| AXI4-Lite 4x4 systolic wrapper (`c5ffb21` vendored) | `4,076` checks PASS, `1,000` random mats, `0` proto errs | `evidence/p4/axi_systolic_p4.log` | Simulation |",
         f"| CoreMark zero-wait `BEX=0` (`0,0,0x66`, 1 iter) | `{cm_zw0.group(3)}` CM/MHz, CPI `{cm_zw0.group(4)}`, `{int(cm_zw0.group(2)):,}` cyc | `evidence/p2/p2_regression_coremark.log` | Simulation, NOT reportable |",
         f"| CoreMark zero-wait `BEX=1` (`0,0,0x66`, 1 iter) | `{cm_zw1.group(3)}` CM/MHz, CPI `{cm_zw1.group(4)}`, `{int(cm_zw1.group(2)):,}` cyc | `evidence/p2/p2_regression_coremark.log` | Simulation, NOT reportable |",
-        f"| SoC 1,000-mat demo **`BEX=0` (default)** | `{m_sd0.group(2)}` mismatches; SW `{int(m_sd0.group(3)):,}` vs HW `{int(m_sd0.group(4)):,}` cyc (**`{int(m_sd0.group(6))/100:.2f}x`**); SA `{m_sd0.group(5)}` cyc | `evidence/axi_path/soc_demo_bex0.log` | Simulation (no M ext in SW) |",
-        f"| SoC 1,000-mat demo `BEX=1` | `{m_sd1.group(2)}` mismatches; SW `{int(m_sd1.group(3)):,}` vs HW `{int(m_sd1.group(4)):,}` cyc (**`{int(m_sd1.group(6))/100:.2f}x`**); SA `{m_sd1.group(5)}` cyc | `evidence/p5/soc_demo_1000.log` | Simulation (no M ext in SW) |",
+        f"| SoC 1,000-mat demo **`BEX=0` (default)** | `{m_sd0.group(2)}` mismatches; SW `{int(m_sd0.group(3)):,}` vs HW `{int(m_sd0.group(4)):,}` cyc (**`{int(m_sd0.group(6))/100:.2f}x`**, ~30x across compilers); SA `{m_sd0.group(5)}` cyc | `evidence/axi_path/soc_demo_bex0.log` | Simulation, no hardware multiplier |",
         f"| SoC AXI CoreMark **`BEX=0` (default)** | `{1_000_000/t_cma0:.4f}` CM/MHz, CPI `{s_cma0.group(4)}`, `{t_cma0:,}` ticks | `evidence/axi_path/coremark_axi_bex0.log` | Simulation, NOT reportable |",
         f"| SoC AXI CoreMark `BEX=1` | `{1_000_000/t_cma1:.4f}` CM/MHz, CPI `{s_cma1.group(4)}`, `{t_cma1:,}` ticks | `evidence/p5/coremark_axi.log` | Simulation, NOT reportable |",
         f"| `rv32i_core_bus` Vivado 2025.2 OOC @ 10 ns (`BEX=0`) | WNS `{b0_t[0]} ns`, WHS `{b0_t[4]} ns`, `{b0_t[2]}` fail | `evidence/p2/vivado_bex0_timing.rpt` | Post-route OOC |",
@@ -104,8 +105,8 @@ def main():
         "",
         "## Systolic Array Power Conclusion (Honest Verdict)",
         "**The ungated array (`GATE=0`) shows the same sparsity power drop as the gated array (`GATE=1`), so gating saving is NOT demonstrated.**",
-        "- `GATE=0` (ungated): `30.0 -> 10.0 mW` (`-66.7%`, `4.320 -> 1.440 nJ/mat`) from `0%` to `90%` sparsity.",
-        "- `GATE=1` (zero-gating with `(* keep = \"true\" *)`): `32.0 -> 10.0 mW` (`-68.8%`, `4.608 -> 1.440 nJ/mat`).",
+        "- `GATE=0` (ungated): `30.0 -> 10.0 mW` (`-66.7%`, `5.040 -> 1.680 nJ/mat` at `14` cyc × `12 ns`) from `0%` to `90%` sparsity.",
+        "- `GATE=1` (zero-gating with `(* keep = \"true\" *)`): `32.0 -> 10.0 mW` (`-68.8%`, `5.376 -> 1.680 nJ/mat` at `14` cyc × `12 ns`).",
         "- Slice Logic power delta is `0.0%` at every sparsity point (1 mW report resolution).",
         "- Post-implementation SDF timing simulation (`timesim`) is **NOT verified** — see `BLOCKED.md` for root-cause proof (`H1_simprims_nosdf` PASS 200/200 vs SDF `mat=187` fail).",
         "",

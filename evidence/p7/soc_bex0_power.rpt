@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date             : Wed Dec 23 12:13:40 2026
+| Date             : Wed Dec 23 14:53:03 2026
 | Host             : Lap running 64-bit major release  (build 9200)
 | Command          : report_power -file C:/Users/sathv/.gemini/antigravity/scratch/github_updates/rv32i-5stage-pipeline/evidence/p7/soc_bex0_power.rpt
 | Design           : rv32i_soc
@@ -53,14 +53,14 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.013 |        3 |       --- |             --- |
-| Slice Logic              |     0.002 |    10248 |       --- |             --- |
-|   LUT as Logic           |     0.002 |     5100 |     63400 |            8.04 |
+| Slice Logic              |     0.002 |    10242 |       --- |             --- |
+|   LUT as Logic           |     0.002 |     5091 |     63400 |            8.03 |
 |   CARRY4                 |    <0.001 |      550 |     15850 |            3.47 |
 |   Register               |    <0.001 |     2843 |    126800 |            2.24 |
-|   F7/F8 Muxes            |    <0.001 |       38 |     63400 |            0.06 |
 |   LUT as Distributed RAM |    <0.001 |       44 |     19000 |            0.23 |
 |   Others                 |     0.000 |       62 |       --- |             --- |
-| Signals                  |     0.002 |     7125 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |       37 |     63400 |            0.06 |
+| Signals                  |     0.002 |     7121 |       --- |             --- |
 | Block RAM                |    <0.001 |       16 |       135 |           11.85 |
 | Static Power             |     0.085 |          |           |                 |
 | Total                    |     0.102 |          |           |                 |

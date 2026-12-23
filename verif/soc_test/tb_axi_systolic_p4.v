@@ -49,16 +49,23 @@ module tb_axi_systolic_p4();
     integer fails = 0;
     integer proto_errs = 0;
 
-    // Protocol stability check on slave response channels
+    // Protocol stability + AXI4-Lite ordering check (no RVALID before AR handshake)
     reg prev_bvalid = 0, prev_rvalid = 0;
+    reg ar_outstanding = 0;
     reg [1:0] prev_bresp = 0, prev_rresp = 0;
     reg [31:0] prev_rdata = 0;
     always @(posedge aclk) begin
         if (!aresetn) begin
-            prev_bvalid <= 0; prev_rvalid <= 0;
+            prev_bvalid <= 0; prev_rvalid <= 0; ar_outstanding <= 0;
         end else begin
             if (prev_bvalid && (!bvalid || bresp !== prev_bresp)) proto_errs = proto_errs + 1;
             if (prev_rvalid && (!rvalid || rresp !== prev_rresp || rdata !== prev_rdata)) proto_errs = proto_errs + 1;
+            if (rvalid && !prev_rvalid && !ar_outstanding) begin
+                $display("[PROTO_ERR] RVALID asserted before AR handshake completed at t=%0t", $time);
+                proto_errs = proto_errs + 1;
+            end
+            if (arvalid && arready) ar_outstanding <= 1'b1;
+            else if (rvalid && rready) ar_outstanding <= 1'b0;
             prev_bvalid <= bvalid && !bready;
             prev_bresp  <= bresp;
             prev_rvalid <= rvalid && !rready;

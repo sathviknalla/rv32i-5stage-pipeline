@@ -1,4 +1,4 @@
-name: RV32I CI
+name: RV32I & SoC CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main, soc-integration]
 
 jobs:
-  directed-tests:
+  directed-and-axi-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +22,20 @@ jobs:
           vvp sim_dir_0_0.vvp +SEED=1
           iverilog -g2012 -Ptb_directed_bus.FIX_LOAD_USE=1 -Ptb_directed_bus.MAX_DELAY=3 -o sim_dir_1_3.vvp rv32i_core.v rtl/rv32i_core_bus.v verif/bus_test/tb_directed_bus.v
           vvp sim_dir_1_3.vvp +SEED=42
+      - name: Branch-in-EX hazard tests (BRANCH_IN_EX=0 and 1)
+        run: |
+          iverilog -g2012 -Ptb_branch_ex.BRANCH_IN_EX=0 -Ptb_branch_ex.MAX_DELAY=3 -o sim_bex0.vvp rv32i_core.v rtl/rv32i_core_bus.v verif/bus_test/tb_branch_ex.v
+          vvp sim_bex0.vvp +SEED=77
+          iverilog -g2012 -Ptb_branch_ex.BRANCH_IN_EX=1 -Ptb_branch_ex.MAX_DELAY=3 -o sim_bex1.vvp rv32i_core.v rtl/rv32i_core_bus.v verif/bus_test/tb_branch_ex.v
+          vvp sim_bex1.vvp +SEED=77
+      - name: AXI4-Lite systolic wrapper (4,076 checks, 1,000 random mats, protocol ordering check)
+        run: |
+          iverilog -g2012 -o sim_p4_sa.vvp \
+            rtl/vendor/systolic_array/pe_cell.v rtl/vendor/systolic_array/shiftbuf.v \
+            rtl/vendor/systolic_array/requant_unit.v rtl/vendor/systolic_array/skip_counter.v \
+            rtl/vendor/systolic_array/cycle_ctrl.v rtl/vendor/systolic_array/systolic_array.v \
+            rtl/soc/axi_systolic_wrapper.v verif/soc_test/tb_axi_systolic_p4.v
+          vvp sim_p4_sa.vvp
 
   lockstep-short:
     runs-on: ubuntu-latest
@@ -44,7 +58,8 @@ jobs:
           ../configure --prefix=$HOME/tools/spike_install
           CXXFLAGS="-g -O2 -Wno-error=maybe-uninitialized" make -j$(nproc)
           make install
-      - name: Run short Spike lockstep (5 seeds x 200 insns)
+      - name: Short Spike lockstep (old core + AXI wrapper)
         run: |
           export PATH="$HOME/tools/spike_install/bin:$PATH"
           python3 verif/lockstep/run_lockstep.py 5 200
+          bash verif/soc_test/run_soc_demo.sh 0

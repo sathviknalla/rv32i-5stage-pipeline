@@ -43,11 +43,11 @@ Full register specification in [docs/memory_map.md](docs/memory_map.md).
   - AXI4-Lite SoC `BRANCH_IN_EX=1`: `0.1865` CM/MHz, CPI `7.2174`, `5,361,418` ticks
 - **AXI4-Lite master adapters (`cocotb 1.9.2` + `cocotbext-axi 0.1.24`):** `11,000` random txns (`5,500` IMEM + `5,500` DMEM), `0` mismatches, `0` protocol violations — `evidence/p3/`.
 - **AXI4-Lite 4x4 systolic wrapper:** `4,076` checks PASS, `1,000` random signed matrices, `0` fails, `0` protocol errors — `evidence/p4/`.
-- **SoC 1,000-matrix demo (RV32I SW without M ext vs HW end-to-end incl. MMIO & polling):**
-  - **`BRANCH_IN_EX=0` (default):** `0` mismatches; SW `27,253,925` cyc vs HW `836,000` cyc (**`32.60x` speedup**; raw systolic `12` cyc) — `evidence/axi_path/soc_demo_bex0.log`.
-  - `BRANCH_IN_EX=1`: `0` mismatches; SW `23,588,565` cyc vs HW `801,000` cyc (**`29.45x` speedup**; raw systolic `12` cyc) — `evidence/p5/soc_demo_1000.log`.
+- **SoC 1,000-matrix demo (simulation, no hardware multiplier; HW timed end-to-end incl. MMIO & polling):**
+  - **`BRANCH_IN_EX=0` (default):** `0` mismatches; SW `27,253,925` cyc vs HW `842,000` cyc (**`32.36x`** measured; ~30x across compilers, raw systolic `12` cyc) — `evidence/axi_path/soc_demo_bex0.log`.
+  - *(Note: earlier `BRANCH_IN_EX=1` demo figure is omitted because `BRANCH_IN_EX=1` fails 100 MHz timing on Artix-7.)*
 - **Vivado 2025.2 `rv32i_soc` @ 10 ns (`0` untimed ports, `16` BRAM tiles):**
-  - **`BRANCH_IN_EX=0` (default):** WNS `+0.203 ns` (`102.1 MHz`), `5,144` LUTs / `2,843` FFs, `17 mW` dynamic (vectorless)
+  - **`BRANCH_IN_EX=0` (default):** WNS `+0.281 ns` (`102.9 MHz`), `5,135` LUTs / `2,843` FFs, `17 mW` dynamic (vectorless)
   - `BRANCH_IN_EX=1`: WNS `-0.513 ns` (`95.1 MHz`), `5,210` LUTs / `2,839` FFs, `19 mW` dynamic (vectorless)
 - **LibreLane Sky130A `rv32i_core_bus` (`20.0 ns`):** DRC/LVS/XOR/hold `0`; `322,948 µm²`, `19,409` cells; TT `+6.047 ns`, SS `-4.757 ns` (`293` vio); `11.483 mW` vectorless @ 50 MHz (NOT full multi-corner signoff) — `evidence/p7/asic_metrics.json`.
 - **Systolic array gating caveat:** In the matched SAIF power study (`systolic-array/evidence/p8/`), the ungated array (`GATE=0`) shows the **same** sparsity power drop (`30→10 mW`) as the gated array (`GATE=1`, `32→10 mW`), so gating saving is **not demonstrated**. Post-implementation SDF `timesim` is **not verified** (see `BLOCKED.md`).

@@ -1,3 +1,5 @@
+// UNUSED LEGACY DRAFT — superseded by rtl/soc/rv32i_soc.v (kept only for reference).
+// Do not synthesize or test this file; use rtl/soc/rv32i_soc.v instead.
 `timescale 1ns/1ps
 
 // AXI4-Lite SoC Top:

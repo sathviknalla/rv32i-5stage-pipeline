@@ -1,0 +1,21 @@
+=== rv32i_soc 1,000-matrix demo (BRANCH_IN_EX=0) ===
+SOC_DEMO mats=1000 mismatches=0 sw_cyc=27253925 hw_cyc=842000 sa_run_cyc=12 speedup_x100=3236
+PASS
+SOC_DONE PASS cycles=31097589 retired=3869857 cpi=8.0358 lu=8094 br=772242 iw=24778728 dw=1217492 tohost=0x00000001 imem_err=0 dmem_err=0
+=== rv32i_soc AXI CoreMark (BRANCH_IN_EX=0, 0,0,0x66, sim NOT reportable) ===
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 6130883
+Total time (secs): 61
+Iterations/Sec   : 0
+Iterations       : 1
+Compiler version : riscv64-unknown-elf-gcc 10.2.0
+Compiler flags   : -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
+Memory location  : STATIC (64 KB RAM)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xe714
+Correct operation validated. See README.md for run and reporting rules.
+SOC_DONE PASS cycles=6373125 retired=772808 cpi=8.2467 lu=20614 br=159175 iw=5083808 dw=324222 tohost=0x00000001 imem_err=0 dmem_err=0

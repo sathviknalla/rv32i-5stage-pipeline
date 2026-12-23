@@ -2,7 +2,8 @@
 
 module tb_directed_bus #(
     parameter FIX_LOAD_USE = 1,
-    parameter MAX_DELAY    = 3
+    parameter MAX_DELAY    = 3,
+    parameter BRANCH_IN_EX = 0
 )();
     reg clk = 1'b0;
     reg rst = 1'b1;
@@ -25,7 +26,8 @@ module tb_directed_bus #(
 
     rv32i_core_bus #(
         .RESET_PC(32'h0000_0000),
-        .FIX_LOAD_USE(FIX_LOAD_USE)
+        .FIX_LOAD_USE(FIX_LOAD_USE),
+        .BRANCH_IN_EX(BRANCH_IN_EX)
     ) dut (
         .clk(clk), .rst(rst),
         .imem_valid(imem_valid), .imem_ready(imem_ready),

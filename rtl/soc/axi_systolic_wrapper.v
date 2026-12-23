@@ -134,11 +134,6 @@ module axi_systolic_wrapper #(
             s_axi_wready  <= 1'b0;
             s_axi_arready <= 1'b0;
 
-            if (sa_done) begin
-                busy        <= 1'b0;
-                done_sticky <= 1'b1;
-            end
-
             // Write response handshake completion
             if (s_axi_bvalid && s_axi_bready) begin
                 s_axi_bvalid <= 1'b0;
@@ -199,8 +194,11 @@ module axi_systolic_wrapper #(
                 s_axi_rvalid <= 1'b0;
             end
 
-            if (s_axi_arvalid && !s_axi_rvalid) begin
+            if (s_axi_arvalid && !s_axi_arready && !s_axi_rvalid) begin
                 s_axi_arready <= 1'b1;
+            end
+
+            if (s_axi_arvalid && s_axi_arready) begin
                 s_axi_rvalid  <= 1'b1;
                 s_axi_rresp   <= RESP_OKAY;
                 case (s_axi_araddr & 12'hFFC)
@@ -225,6 +223,12 @@ module axi_systolic_wrapper #(
                         s_axi_rresp <= RESP_SLVERR;
                     end
                 endcase
+            end
+
+            // Priority: if sa_done fires in the same cycle as a W1C clear, SET wins
+            if (sa_done) begin
+                busy        <= 1'b0;
+                done_sticky <= 1'b1;
             end
         end
     end

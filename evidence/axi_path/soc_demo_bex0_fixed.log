@@ -1,0 +1,4 @@
+=== rv32i_soc 1,000-matrix demo (BRANCH_IN_EX=0) ===
+SOC_DEMO mats=1000 mismatches=0 sw_cyc=27253925 hw_cyc=842000 sa_run_cyc=12 speedup_x100=3236
+PASS
+SOC_DONE PASS cycles=31097589 retired=3869857 cpi=8.0358 lu=8094 br=772242 iw=24778728 dw=1217492 tohost=0x00000001 imem_err=0 dmem_err=0

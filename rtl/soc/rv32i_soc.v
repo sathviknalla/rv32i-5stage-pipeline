@@ -280,12 +280,10 @@ module rv32i_soc #(
                         end else if (dm_araddr == 32'h1000_1000) begin
                             dm_rdata  <= perf_cycles[31:0];
                             dm_rresp  <= RESP_OKAY;
-                            dm_rvalid <= 1'b1;
                             dm_st     <= DM_R_RESP;
                         end else if (dm_araddr == 32'h1000_1004) begin
                             dm_rdata  <= perf_cycles[63:32];
                             dm_rresp  <= RESP_OKAY;
-                            dm_rvalid <= 1'b1;
                             dm_st     <= DM_R_RESP;
                         end else if (dm_araddr[31:12] == 20'h20000) begin
                             sa_araddr  <= dm_araddr[11:0];
@@ -295,7 +293,6 @@ module rv32i_soc #(
                         end else begin
                             dm_rdata  <= 32'hDEAD_BEEF;
                             dm_rresp  <= RESP_SLVERR;
-                            dm_rvalid <= 1'b1;
                             dm_st     <= DM_R_RESP;
                         end
                     end
@@ -369,7 +366,9 @@ module rv32i_soc #(
                 end
 
                 DM_R_RESP: begin
-                    if (dm_rvalid && dm_rready) begin
+                    if (!dm_rvalid) begin
+                        dm_rvalid <= 1'b1;
+                    end else if (dm_rready) begin
                         dm_rvalid <= 1'b0;
                         dm_st     <= DM_IDLE;
                     end
