@@ -1,61 +1,60 @@
-# RV32I 5-Stage Pipelined Processor
+# RV32I 5-Stage Pipelined Processor & AXI4-Lite Systolic SoC
 
-A Verilog-based 32-bit RISC-V processor targeting the **Xilinx Artix-7 FPGA** and **Sky130A (LibreLane / OpenLane 2)**. Implements a classic 5-stage pipeline (`IF`, `ID`, `EX`, `MEM`, `WB`) with data forwarding, load-use hazard interlocking, deferred branch resolution, and targeted ALU operand isolation.
+Verilog implementation of a 32-bit RV32I (37 instructions; `FENCE`, `ECALL`, `EBREAK` not implemented) 5-stage pipelined processor with full data forwarding, hazard handling, valid/ready memory handshake, internal LSU, parameterized branch resolution (`BRANCH_IN_EX=0/1`), AXI4-Lite master adapters, and an integrated 4x4 INT8 zero-gating systolic array accelerator SoC.
 
----
+See [FINAL_REPORT.md](FINAL_REPORT.md) for the complete evidence table and [BLOCKED.md](BLOCKED.md) for known limitations.
 
-## Project Highlights
-* **5-stage RV32I Core**: Implements **37 RV32I base integer instructions** (`FENCE`, `ECALL`, and `EBREAK` are **not** implemented and act as NOPs).
-* **Self-Checking Verification**: Passes a **58-check suite** (`tests/gen_rv32i_tests.py` + `tb_rv32i_core.v`) in Icarus Verilog in **292 cycles** (all R/I/L/S/B/J/U ops, `x0` immutability, forwarding priority, load-use stall, and simultaneous load-use stall + taken branch redirect).
-* **Fixed Critical RTL Bugs**: Aligned `alu` `ALUCtrl` encodings with `control_unit`, fixed dropped branch redirect on simultaneous load-use stall (`.stall(stall && !pc_redirect)`), removed duplicate internal ALU isolation, and split `instr_mem.v` / `data_mem.v` out of `rv32i_core.v`.
-* **FPGA Post-Route Timing (Vivado 2025.2, Artix-7 OOC, `10.000 ns` = 100.0 MHz, ALL I/O timed)**: **WNS = `+0.448 ns`**, **WHS = `+0.148 ns`**, **0 / 1,999 failing endpoints**, **`no_input_delay = 0`**, **`no_output_delay = 0`**, **1,050 LUTs** (1.66%), **603 FFs** (0.48%), **19.0 mW** vectorless dynamic power.
-* **Sky130A ASIC Physical Design (LibreLane)**: **DRC/LVS clean; setup timing met at TT and FF, fails at SS** — **0** routing/Magic/KLayout DRC, **0** XOR, **0** LVS, **0** hold violations. Die area **233,125 µm²** (12,943 std cells). Setup WNS: **`+9.070 ns`** at `nom_tt_025C_1v80` (~91.5 MHz), **`-1.544 ns`** at `max_ss_100C_1v60` (~46.4 MHz). Power: **8.053 mW** (`nom_tt`, vectorless @ 50 MHz).
+## Block Diagram
+```text
++----------------------------------------------------------------------+
+| rv32i_soc (Vivado 2025.2, xc7a100tcsg324-1, 16 BRAM tiles inferred)  |
+|                                                                      |
+|  +-----------------------+     +------------------+                  |
+|  | rv32i_core_bus        |---->| axi_lite_imem_m  |---> BRAM Port A  |
+|  | 5-stage RV32I + LSU   |     +------------------+     (0x8000_0000)|
+|  | FIX_LOAD_USE=1        |                                 64 KB TDP |
+|  | BRANCH_IN_EX=0/1      |     +------------------+                  |
+|  | (default: 1)          |---->| axi_lite_dmem_m  |---> Interconnect |
+|  +-----------------------+     +------------------+       |  |  |  | |
+|                                    BRAM Port B <----------+  |  |  | |
+|                                    Console reg (0x1000_0000)-+  |  | |
+|                                    64-bit cyc  (0x1000_1000/4)--+  | |
+|                                    4x4 Systolic (0x2000_0000)------+ |
++----------------------------------------------------------------------+
+```
 
----
+## Memory Map
+Full register specification in [docs/memory_map.md](docs/memory_map.md).
+- `0x8000_0000` — 64 KB dual-port, synchronous, byte-enable BRAM (instruction + data)
+- `0x1000_0000` — Write-only console register (top-level `console_valid` / `console_data[7:0]`)
+- `0x1000_1000` / `0x1000_1004` — Read-only 64-bit cycle counter (low / high)
+- `0x2000_0000` — 4x4 INT8 systolic array accelerator (`axi_systolic_wrapper.v`, vendored from `systolic-array@c5ffb21`)
 
-## Synthesis & Implementation Metrics
+## Key Results (all traced to raw logs)
+- **Directed suite:** `58/58 PASS` on `rv32i_core` (`292` cyc) and `rv32i_core_bus` (`FIX_LOAD_USE=0/1`, `BRANCH_IN_EX=0/1`, random 0..3 cyc delays) — `evidence/p0/`, `evidence/p1/`, `evidence/p2/`.
+- **Mutation checks:** `.stall(stall)` and `SRA -> SRL` both caught by directed TB and Spike lockstep — `evidence/p1/mutations.log`.
+- **Official ACT4 `tests/rv32i/I/` (Spike 1.1.1-dev ref):** `38/38 PASS` (`I-fence-00` skipped), `9,706` signature words — `evidence/p6/p6_lockstep_act4_cov.log`.
+- **Spike lockstep (500 seeds, random 0..3 cyc delays):** `500/500 PASS`, `140,309` instructions matched, `0` mismatches — `evidence/p6/p6_lockstep_act4_cov.log`.
+- **Functional RTL coverage:** `57/57` reachable bins hit (`100.00%`, `0` holes) — `evidence/p6/coverage_report.txt`.
+- **CoreMark (simulation, NOT reportable, 1 iter, `0,0,0x66`):**
+  - Zero-wait `BRANCH_IN_EX=0`: `0.8176` CM/MHz, CPI `1.6446`, `1,223,111` cyc
+  - Zero-wait `BRANCH_IN_EX=1`: `0.9353` CM/MHz, CPI `1.4387`, `1,069,218` cyc
+  - AXI4-Lite SoC `BRANCH_IN_EX=1`: `0.1865` CM/MHz, CPI `7.2174`, `5,361,418` cyc
+- **AXI4-Lite master adapters (`cocotb 1.9.2` + `cocotbext-axi 0.1.24`):** `11,000` random txns (`5,500` IMEM + `5,500` DMEM), `0` mismatches, `0` protocol violations — `evidence/p3/`.
+- **AXI4-Lite 4x4 systolic wrapper:** `4,076` checks PASS, `1,000` random signed matrices, `0` fails, `0` protocol errors — `evidence/p4/`.
+- **SoC 1,000-matrix demo (RV32I SW without M ext vs HW end-to-end incl. MMIO & polling):** `0` mismatches; SW `23,588,565` cyc vs HW `801,000` cyc (**`29.45x` speedup**; raw systolic `12` cyc) — `evidence/p5/soc_demo_1000.log`.
+- **Vivado 2025.2 `rv32i_soc` @ 10 ns (`0` untimed ports, `16` BRAM tiles):**
+  - `BRANCH_IN_EX=0`: WNS `+0.203 ns` (`102.1 MHz`), `5,144` LUTs / `2,843` FFs, `17 mW` dynamic (vectorless)
+  - `BRANCH_IN_EX=1`: WNS `-0.513 ns` (`95.1 MHz`), `5,210` LUTs / `2,839` FFs, `19 mW` dynamic (vectorless)
+- **LibreLane Sky130A `rv32i_core_bus` (`20.0 ns`):** DRC/LVS/XOR/hold `0`; `322,948 µm²`, `19,409` cells; TT `+6.047 ns`, SS `-4.757 ns` (`293` vio); `11.483 mW` vectorless @ 50 MHz (NOT full multi-corner signoff) — `evidence/p7/asic_metrics.json`.
+- **Old-core baseline (`rv32i_core.v`, no `valid/ready` or LSU):** `1,050` LUTs, `603` FFs, WNS `+0.448 ns` @ 10 ns (`100 MHz`), `19.0 mW` vectorless dynamic.
 
-### FPGA — Vivado 2025.2 (`xc7a100tcsg324-1`, OOC, `10.000 ns` + `1.5 ns` input/output delays)
-| Metric | Value | Notes |
-| :--- | :--- | :--- |
-| **Setup Slack (WNS)** | **`+0.448 ns`** | 0 / 1,999 failing endpoints (9.552 ns path) |
-| **Hold Slack (WHS)** | **`+0.148 ns`** | 0 / 1,999 failing endpoints |
-| **Untimed I/O Check** | **`no_input_delay = 0`**, **`no_output_delay = 0`** | All ports constrained |
-| **Slice LUTs** | **1,050** (1.66%) | Excludes `instr_mem` / `data_mem` |
-| **Slice Registers** | **603** (0.48%) | |
-| **Dynamic Power (Vectorless)** | **19.0 mW** | Total: 103 mW, Static: 84 mW |
-
-### ASIC — Sky130A (`sky130_fd_sc_hd`, LibreLane `Classic` flow)
-Status: **DRC/LVS clean; setup timing met at TT and FF, fails at SS.** Full details in [`AUDIT_REPORT.md`](AUDIT_REPORT.md) and `asic_sky130/metrics.json`.
-
-| Metric | Value | Notes |
-| :--- | :--- | :--- |
-| **Routing / Magic DRC / KLayout DRC** | **0 / 0 / 0** | Clean |
-| **Magic-vs-KLayout XOR / Netgen LVS** | **0 / 0** | Clean (0 device/net/property diffs) |
-| **Die / Core Area** | **233,125 / 216,951 µm²** | 12,943 std cells (56.27% util) |
-| **Setup WNS (`nom_tt_025C_1v80`)** | **+9.070 ns** @ 20 ns | ~91.5 MHz typical |
-| **Setup WNS (`nom_ff_n40C_1v95`)** | **+11.485 ns** @ 20 ns | ~117.4 MHz fast |
-| **Setup WNS (`max_ss_100C_1v60`)** | **-1.544 ns** @ 20 ns | **85** total setup violations (SS corners only) |
-| **Hold WNS (`min_ff_n40C_1v95`)** | **+0.108 ns** | **0** hold violations across all 9 corners |
-| **DRV Violations (worst / `nom_tt`)** | **2,430 / 455** slew, **14 / 1** cap, **36** fanout | From `metrics.json` |
-| **Total Power (`nom_tt_025C_1v80`)** | **8.053 mW** | Vectorless @ 50 MHz |
-
----
-
-## Scope & Known Limitations
-* No CSRs, exceptions, interrupts, M-extension, C-extension, or AXI4-Lite/APB bus.
-* No memory `valid/ready` wait handshake yet (required before AXI/CoreMark).
-* `hazard_unit` can insert a false load-use stall when an instruction does not actually read `rs1`/`rs2`.
-* `FENCE`, `ECALL`, and `EBREAK` are not implemented (silently act as NOPs).
-* Official `riscv-arch-test` (ACT4) / Spike lockstep and CoreMark have **not** been run yet.
-* FPGA OOC run excludes instruction/data memories.
-
----
-
-## How to Run
+## Run Commands
 ```bash
-python tests/gen_rv32i_tests.py
-iverilog -o sim_rv32i.vvp rv32i_core.v instr_mem.v data_mem.v tb_rv32i_core.v
-vvp sim_rv32i.vvp
-vivado -mode batch -nojournal -nolog -source run_vivado.tcl
+make test
+make archtest
+make lockstep
+python3 verif/bus_test/run_bus_regression.py
+python3 sw/coremark/build_and_run.py
+bash verif/mutation/run_mutations.sh
 ```

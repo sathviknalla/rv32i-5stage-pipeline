@@ -1,0 +1,8 @@
+SIM = icarus
+TOPLEVEL_LANG = verilog
+VERILOG_SOURCES = $(PWD)/../../rtl/soc/axi_lite_dmem_master.v
+TOPLEVEL = axi_lite_dmem_master
+MODULE = test_axi_masters
+TESTCASE = test_dmem_master_random
+SIM_BUILD = sim_build_dmem
+include $(shell cocotb-config --makefiles)/Makefile.sim

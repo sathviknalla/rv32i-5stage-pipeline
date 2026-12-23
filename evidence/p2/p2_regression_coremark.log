@@ -1,0 +1,8 @@
+LOCKSTEP BEX=0: 100/100 PASS (28051 insns)
+ACT4 BEX=0: 38/38 PASS (9706 sig words)
+COREMARK BEX=0 perf: status=PASS timed_cyc=1223111 total_cyc=1270111 retired=772298 CM_MHz=0.8176 CPI=1.6446 lu_stalls=20614 br_flushes=159066
+COREMARK BEX=0 val: status=PASS timed_cyc=1316514 total_cyc=1363286 retired=825489 CM_MHz=0.7596 CPI=1.6515 lu_stalls=21079 br_flushes=172239
+LOCKSTEP BEX=1: 100/100 PASS (28051 insns)
+ACT4 BEX=1: 38/38 PASS (9706 sig words)
+COREMARK BEX=1 perf: status=PASS timed_cyc=1069218 total_cyc=1111006 retired=772226 CM_MHz=0.9353 CPI=1.4387 lu_stalls=20614 br_flushes=159082
+COREMARK BEX=1 val: status=PASS timed_cyc=1149411 total_cyc=1190992 retired=825489 CM_MHz=0.8700 CPI=1.4428 lu_stalls=21079 br_flushes=172211

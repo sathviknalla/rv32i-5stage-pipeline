@@ -1,0 +1,23 @@
+=== P0 Tool Versions (2026-12-23T11:44:44+05:30) ===
+--- uname ---
+Linux Lap 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+--- git ---
+git version 2.34.1
+--- iverilog ---
+Icarus Verilog version 11.0 (stable) ()
+
+Copyright 1998-2020 Stephen Williams
+--- verilator ---
+Verilator 4.038 2020-07-11 rev v4.036-114-g0cd4a57ad
+--- riscv64-unknown-elf-gcc ---
+riscv64-unknown-elf-gcc () 10.2.0
+Copyright (C) 2020 Free Software Foundation, Inc.
+--- spike ---
+spike: unrecognized option --version
+Try 'spike --help' for more information.
+--- python3 ---
+Python 3.10.12
+--- arch-test ---
+162ce24d5e28c3f289ab9e044f7890c016a85d25
+--- coremark ---
+96a71e474305e2ba177bcc5427a46f5429582bc8

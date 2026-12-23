@@ -1,0 +1,4 @@
+PASS: tb_branch_ex (BRANCH_IN_EX=0 MAX_DELAY=0) cycles=87 retired=16 lu_stalls=2 br_flushes=7 imem_waits=44 dmem_waits=3
+PASS: tb_branch_ex (BRANCH_IN_EX=0 MAX_DELAY=3) cycles=134 retired=16 lu_stalls=2 br_flushes=7 imem_waits=91 dmem_waits=6
+PASS: tb_branch_ex (BRANCH_IN_EX=1 MAX_DELAY=0) cycles=73 retired=16 lu_stalls=2 br_flushes=7 imem_waits=37 dmem_waits=3
+PASS: tb_branch_ex (BRANCH_IN_EX=1 MAX_DELAY=3) cycles=117 retired=16 lu_stalls=2 br_flushes=7 imem_waits=81 dmem_waits=3

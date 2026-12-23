@@ -1,0 +1,21 @@
+Collecting cocotb==1.9.2
+  Downloading cocotb-1.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.2/4.2 MB 1.4 MB/s eta 0:00:00
+Collecting cocotbext-axi==0.1.24
+  Downloading cocotbext_axi-0.1.24-py3-none-any.whl (51 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.5/51.5 KB 4.2 MB/s eta 0:00:00
+Collecting find-libpython
+  Downloading find_libpython-0.5.1-py3-none-any.whl (9.2 kB)
+Collecting cocotb-bus
+  Downloading cocotb_bus-0.3.0-py3-none-any.whl (36 kB)
+Collecting scapy
+  Downloading scapy-2.8.0-py3-none-any.whl (2.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 3.8 MB/s eta 0:00:00
+Installing collected packages: scapy, find-libpython, cocotb, cocotb-bus, cocotbext-axi
+  WARNING: The script scapy is installed in '/home/sathvik/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script find_libpython is installed in '/home/sathvik/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script cocotb-config is installed in '/home/sathvik/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed cocotb-1.9.2 cocotb-bus-0.3.0 cocotbext-axi-0.1.24 find-libpython-0.5.1 scapy-2.8.0

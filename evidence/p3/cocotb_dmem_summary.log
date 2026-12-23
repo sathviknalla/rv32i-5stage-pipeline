@@ -1,0 +1,4 @@
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+471480.00ns INFO     cocotb.axi_lite_dmem_master        DMEM MASTER PASS: 5500 random txns (wr=2745, rd=2755), 0 data mismatches, 0 protocol violations
+                                                        ** test_axi_masters.test_dmem_master_random   PASS      471480.00          10.86      43413.59  **
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         471480.00          10.89      43277.97  **

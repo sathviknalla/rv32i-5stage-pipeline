@@ -1,0 +1,9 @@
+Generated 279 instructions -> /mnt/c/Users/sathv/.gemini/antigravity/scratch/github_updates/rv32i-5stage-pipeline/imem.mem
+WARNING: verif/bus_test/tb_directed_bus.v:58: $readmemh(imem.mem): Not enough words in the file for the requested range [0:1023].
+PASS: Directed 58 RV32I checks on rv32i_core_bus (FIX_LOAD_USE=0 MAX_DELAY=0 seed=42) cycles=583 retired=258 imem_waits=292 dmem_waits=20 lu_stalls=2 br_flushes=9
+WARNING: verif/bus_test/tb_directed_bus.v:58: $readmemh(imem.mem): Not enough words in the file for the requested range [0:1023].
+PASS: Directed 58 RV32I checks on rv32i_core_bus (FIX_LOAD_USE=0 MAX_DELAY=3 seed=50673557) cycles=1035 retired=258 imem_waits=742 dmem_waits=39 lu_stalls=2 br_flushes=9
+WARNING: verif/bus_test/tb_directed_bus.v:58: $readmemh(imem.mem): Not enough words in the file for the requested range [0:1023].
+PASS: Directed 58 RV32I checks on rv32i_core_bus (FIX_LOAD_USE=1 MAX_DELAY=0 seed=42) cycles=581 retired=258 imem_waits=291 dmem_waits=20 lu_stalls=1 br_flushes=9
+WARNING: verif/bus_test/tb_directed_bus.v:58: $readmemh(imem.mem): Not enough words in the file for the requested range [0:1023].
+PASS: Directed 58 RV32I checks on rv32i_core_bus (FIX_LOAD_USE=1 MAX_DELAY=3 seed=-352083484) cycles=1028 retired=258 imem_waits=731 dmem_waits=47 lu_stalls=1 br_flushes=9

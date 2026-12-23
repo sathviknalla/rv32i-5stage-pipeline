@@ -1,0 +1,772 @@
+unpacking 'https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst' into the Git cache...
+=== TOOL VERSIONS ===
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+dcf36133a369abc8f3c5e5738cd4d82e4903c0e0 
+KLayout 0.30.7
+[12:07:45] [I] Starting a new run of the 'Classic' flow with the tag flow.py:654
+               'p7_sky130'.                                                     
+[12:07:45] [I] Starting…                                       sequential.py:339
+[12:07:45] [V] Running 'Verilator.Lint' at                          step.py:1141
+               'runs/p7_sky130/01-verilator-lint'…                              
+[12:07:46] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/01-verilator-lint/verilator-lint.log             
+               '…                                                               
+[12:07:47] [V] Running 'Checker.LintTimingConstructs' at            step.py:1141
+               'runs/p7_sky130/02-checker-linttimingconstructs'…                
+[12:07:47] [I] Check for Lint Timing Errors clear.                checker.py:412
+[12:07:47] [V] Running 'Checker.LintErrors' at                      step.py:1141
+               'runs/p7_sky130/03-checker-linterrors'…                          
+[12:07:47] [I] Check for Lint errors clear.                       checker.py:131
+[12:07:47] [V] Running 'Checker.LintWarnings' at                    step.py:1141
+               'runs/p7_sky130/04-checker-lintwarnings'…                        
+[12:07:47] [W] 449 Lint warnings found.                           checker.py:122
+[12:07:47] [V] Running 'Yosys.JsonHeader' at                        step.py:1141
+               'runs/p7_sky130/05-yosys-jsonheader'…                            
+[12:07:47] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/05-yosys-jsonheader/yosys-jsonheader             
+               .log'…                                                           
+[12:07:47] [V] Running 'Yosys.Synthesis' at                         step.py:1141
+               'runs/p7_sky130/06-yosys-synthesis'…                             
+[12:07:47] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/06-yosys-synthesis/yosys-synthesis.l             
+               og'…                                                             
+[12:08:07] [V] Parsing synthesis checks…                            pyosys.py:59
+[12:08:07] [V] Parsing synthesis checks…                            pyosys.py:59
+[12:08:07] [V] Running 'Checker.YosysUnmappedCells' at              step.py:1141
+               'runs/p7_sky130/07-checker-yosysunmappedcells'…                  
+[12:08:07] [I] Check for Unmapped Yosys instances clear.          checker.py:131
+[12:08:07] [V] Running 'Checker.YosysSynthChecks' at                step.py:1141
+               'runs/p7_sky130/08-checker-yosyssynthchecks'…                    
+[12:08:07] [I] Check for Yosys check errors clear.                checker.py:131
+[12:08:07] [V] Running 'Checker.NetlistAssignStatements' at         step.py:1141
+               'runs/p7_sky130/09-checker-netlistassignstatements'…             
+[12:08:07] [V] Running 'OpenROAD.CheckSDCFiles' at                  step.py:1141
+               'runs/p7_sky130/10-openroad-checksdcfiles'…                      
+[12:08:07] [W] 'PNR_SDC_FILE' is not defined. Using generic      openroad.py:184
+               fallback SDC for OpenROAD PnR steps.                             
+[12:08:07] [W] 'SIGNOFF_SDC_FILE' is not defined. Using generic  openroad.py:188
+               fallback SDC for OpenROAD PnR steps.                             
+[12:08:07] [V] Running 'OpenROAD.CheckMacroInstances' at            step.py:1141
+               'runs/p7_sky130/11-openroad-checkmacroinstances'…                
+[12:08:07] [I] No macros found, skipping instance check…         openroad.py:694
+[12:08:07] [V] Running 'OpenROAD.STAPrePNR' at                      step.py:1141
+               'runs/p7_sky130/12-openroad-staprepnr'…                          
+[12:08:07] [I] Starting STA for the nom_tt_025C_1v80 timing      openroad.py:749
+               corner…                                                          
+[12:08:07] [I] Starting STA for the nom_ss_100C_1v60 timing      openroad.py:749
+               corner…                                                          
+[12:08:07] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/12-openroad-staprepnr/nom_tt_025C_1v             
+               80/sta.log'…                                                     
+[12:08:07] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/12-openroad-staprepnr/nom_ss_100C_1v             
+               60/sta.log'…                                                     
+[12:08:07] [I] Starting STA for the nom_ff_n40C_1v95 timing      openroad.py:749
+               corner…                                                          
+[12:08:07] [I] Skipping corner min_tt_025C_1v80 for STA          openroad.py:787
+               (identical to nom_tt_025C_1v80 at this stage)…                   
+[12:08:07] [I] Skipping corner min_ss_100C_1v60 for STA          openroad.py:787
+               (identical to nom_ss_100C_1v60 at this stage)…                   
+[12:08:07] [I] Skipping corner min_ff_n40C_1v95 for STA          openroad.py:787
+               (identical to nom_ff_n40C_1v95 at this stage)…                   
+[12:08:07] [I] Skipping corner max_tt_025C_1v80 for STA          openroad.py:787
+               (identical to nom_tt_025C_1v80 at this stage)…                   
+[12:08:07] [I] Skipping corner max_ss_100C_1v60 for STA          openroad.py:787
+               (identical to nom_ss_100C_1v60 at this stage)…                   
+[12:08:07] [I] Skipping corner max_ff_n40C_1v95 for STA          openroad.py:787
+               (identical to nom_ff_n40C_1v95 at this stage)…                   
+[12:08:07] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/12-openroad-staprepnr/nom_ff_n40C_1v             
+               95/sta.log'…                                                     
+[12:08:13] [I] Finished STA for the nom_ff_n40C_1v95 timing      openroad.py:764
+               corner.                                                          
+[12:08:13] [I] Finished STA for the nom_tt_025C_1v80 timing      openroad.py:764
+               corner.                                                          
+[12:08:14] [I] Finished STA for the nom_ss_100C_1v60 timing      openroad.py:764
+               corner.                                                          
+[12:08:14] [V] Running 'OpenROAD.Floorplan' at                      step.py:1141
+               'runs/p7_sky130/13-openroad-floorplan'…                          
+[12:08:14] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/13-openroad-floorplan/openroad-floor             
+               plan.log'…                                                       
+[12:08:15] [V] Running 'OpenROAD.DumpRCValues' at                   step.py:1141
+               'runs/p7_sky130/14-openroad-dumprcvalues'…                       
+[12:08:15] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/14-openroad-dumprcvalues/openroad-du             
+               mprcvalues.log'…                                                 
+[12:08:15] [V] Running 'Odb.CheckMacroAntennaProperties' at         step.py:1141
+               'runs/p7_sky130/15-odb-checkmacroantennaproperties'…             
+[12:08:15] [I] No cells provided, skipping                            odb.py:234
+               'Odb.CheckMacroAntennaProperties'…                               
+[12:08:15] [V] Running 'Odb.SetPowerConnections' at                 step.py:1141
+               'runs/p7_sky130/16-odb-setpowerconnections'…                     
+[12:08:15] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/16-odb-setpowerconnections/odb-setpo             
+               werconnections.log'…                                             
+[12:08:16] [V] Running 'Odb.ManualMacroPlacement' at                step.py:1141
+               'runs/p7_sky130/17-odb-manualmacroplacement'…                    
+[12:08:16] [I] No instances found, skipping                           odb.py:468
+               'Odb.ManualMacroPlacement'…                                      
+[12:08:16] [V] Running 'OpenROAD.CutRows' at                        step.py:1141
+               'runs/p7_sky130/18-openroad-cutrows'…                            
+[12:08:16] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/18-openroad-cutrows/openroad-cutrows             
+               .log'…                                                           
+[12:08:17] [V] Running 'OpenROAD.TapEndcapInsertion' at             step.py:1141
+               'runs/p7_sky130/19-openroad-tapendcapinsertion'…                 
+[12:08:17] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/19-openroad-tapendcapinsertion/openr             
+               oad-tapendcapinsertion.log'…                                     
+[12:08:18] [V] Running 'Odb.AddPDNObstructions' at                  step.py:1141
+               'runs/p7_sky130/20-odb-addpdnobstructions'…                      
+[12:08:18] [I] 'PDN_OBSTRUCTIONS' is not defined. Skipping            odb.py:589
+               'Odb.AddPDNObstructions'…                                        
+[12:08:18] [V] Running 'OpenROAD.GeneratePDN' at                    step.py:1141
+               'runs/p7_sky130/21-openroad-generatepdn'…                        
+[12:08:18] [I] 'PDN_CFG' not explicitly set, setting it to      openroad.py:1483
+               /nix/store/1i1vi3zkwh8b1lh91cg3xcsq32l1xcil-pyth                 
+               on3-3.13.9-env/lib/python3.13/site-packages/libr                 
+               elane/scripts/openroad/common/pdn_cfg.tcl…                       
+[12:08:18] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/21-openroad-generatepdn/openroad-gen             
+               eratepdn.log'…                                                   
+[12:08:19] [V] Running 'Odb.RemovePDNObstructions' at               step.py:1141
+               'runs/p7_sky130/22-odb-removepdnobstructions'…                   
+[12:08:19] [I] 'PDN_OBSTRUCTIONS' is not defined. Skipping            odb.py:589
+               'Odb.RemovePDNObstructions'…                                     
+[12:08:19] [V] Running 'Odb.AddRoutingObstructions' at              step.py:1141
+               'runs/p7_sky130/23-odb-addroutingobstructions'…                  
+[12:08:19] [I] 'ROUTING_OBSTRUCTIONS' is not defined. Skipping        odb.py:589
+               'Odb.AddRoutingObstructions'…                                    
+[12:08:19] [V] Running 'OpenROAD.GlobalPlacementSkipIO' at          step.py:1141
+               'runs/p7_sky130/24-openroad-globalplacementskipio'…              
+[12:08:19] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/24-openroad-globalplacementskipio/op             
+               enroad-globalplacementskipio.log'…                               
+[12:08:23] [V] Running 'OpenROAD.IOPlacement' at                    step.py:1141
+               'runs/p7_sky130/25-openroad-ioplacement'…                        
+[12:08:23] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/25-openroad-ioplacement/openroad-iop             
+               lacement.log'…                                                   
+[12:08:24] [V] Running 'Odb.CustomIOPlacement' at                   step.py:1141
+               'runs/p7_sky130/26-odb-customioplacement'…                       
+[12:08:24] [I] No custom I/O placement file configured, skipping      odb.py:718
+               'Odb.CustomIOPlacement'…                                         
+[12:08:24] [V] Running 'Odb.ApplyDEFTemplate' at                    step.py:1141
+               'runs/p7_sky130/27-odb-applydeftemplate'…                        
+[12:08:24] [I] No DEF template provided, skipping                     odb.py:302
+               'Odb.ApplyDEFTemplate'…                                          
+[12:08:24] [V] Running 'OpenROAD.GlobalPlacement' at                step.py:1141
+               'runs/p7_sky130/28-openroad-globalplacement'…                    
+[12:08:24] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/28-openroad-globalplacement/openroad             
+               -globalplacement.log'…                                           
+[12:08:27] [W] [GRT-0281] Net clk has a large fanout of 2319     openroad.py:314
+               terminals.                                                       
+[12:08:34] [V] Running 'Odb.WriteVerilogHeader' at                  step.py:1141
+               'runs/p7_sky130/29-odb-writeverilogheader'…                      
+[12:08:34] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/29-odb-writeverilogheader/odb-writev             
+               erilogheader.log'…                                               
+[12:08:35] [V] Running 'Checker.PowerGridViolations' at             step.py:1141
+               'runs/p7_sky130/30-checker-powergridviolations'…                 
+[12:08:35] [I] Check for power grid violations (as reported by    checker.py:131
+               OpenROAD PSM- you may ignore these if LVS passes)                
+               clear.                                                           
+[12:08:35] [V] Running 'OpenROAD.STAMidPNR' at                      step.py:1141
+               'runs/p7_sky130/31-openroad-stamidpnr'…                          
+[12:08:35] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/31-openroad-stamidpnr/openroad-stami             
+               dpnr.log'…                                                       
+[12:08:47] [V] Running 'OpenROAD.RepairDesignPostGPL' at            step.py:1141
+               'runs/p7_sky130/32-openroad-repairdesignpostgpl'…                
+[12:08:47] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/32-openroad-repairdesignpostgpl/open             
+               road-repairdesignpostgpl.log'…                                   
+[12:08:48] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v8                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__tt_025C_1v80 already exists.                    
+[12:08:48] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v9                
+               5.lib line 1, library                                            
+               sky130_fd_sc_hd__ff_n40C_1v95 already exists.                    
+[12:08:48] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v6                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__ss_100C_1v60 already exists.                    
+[12:08:48] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v8                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__tt_025C_1v80 already exists.                    
+[12:08:49] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v6                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__ss_100C_1v60 already exists.                    
+[12:08:49] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v9                
+               5.lib line 1, library                                            
+               sky130_fd_sc_hd__ff_n40C_1v95 already exists.                    
+[12:09:03] [W] [RSZ-0020] found 2 floating nets.                 openroad.py:314
+[12:09:06] [V] Running 'Odb.ManualGlobalPlacement' at               step.py:1141
+               'runs/p7_sky130/33-odb-manualglobalplacement'…                   
+[12:09:06] [I] 'MANUAL_GLOBAL_PLACEMENTS' not set. Skipping          odb.py:1033
+               'Odb.ManualGlobalPlacement'…                                     
+[12:09:06] [V] Running 'OpenROAD.DetailedPlacement' at              step.py:1141
+               'runs/p7_sky130/34-openroad-detailedplacement'…                  
+[12:09:06] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/34-openroad-detailedplacement/openro             
+               ad-detailedplacement.log'…                                       
+[12:09:07] [V] Running 'OpenROAD.CTS' at                            step.py:1141
+               'runs/p7_sky130/35-openroad-cts'…                                
+[12:09:07] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/35-openroad-cts/openroad-cts.log'…               
+[12:09:08] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v8                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__tt_025C_1v80 already exists.                    
+[12:09:09] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v9                
+               5.lib line 1, library                                            
+               sky130_fd_sc_hd__ff_n40C_1v95 already exists.                    
+[12:09:09] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v6                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__ss_100C_1v60 already exists.                    
+[12:09:09] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v8                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__tt_025C_1v80 already exists.                    
+[12:09:10] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v6                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__ss_100C_1v60 already exists.                    
+[12:09:10] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v9                
+               5.lib line 1, library                                            
+               sky130_fd_sc_hd__ff_n40C_1v95 already exists.                    
+[12:09:31] [V] Running 'OpenROAD.STAMidPNR-1' at                    step.py:1141
+               'runs/p7_sky130/36-openroad-stamidpnr-1'…                        
+[12:09:31] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/36-openroad-stamidpnr-1/openroad-sta             
+               midpnr-1.log'…                                                   
+[12:09:41] [V] Running 'OpenROAD.ResizerTimingPostCTS' at           step.py:1141
+               'runs/p7_sky130/37-openroad-resizertimingpostcts'…               
+[12:09:41] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/37-openroad-resizertimingpostcts/ope             
+               nroad-resizertimingpostcts.log'…                                 
+[12:09:42] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v8                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__tt_025C_1v80 already exists.                    
+[12:09:42] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v9                
+               5.lib line 1, library                                            
+               sky130_fd_sc_hd__ff_n40C_1v95 already exists.                    
+[12:09:42] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v6                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__ss_100C_1v60 already exists.                    
+[12:09:43] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v8                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__tt_025C_1v80 already exists.                    
+[12:09:43] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v6                
+               0.lib line 1, library                                            
+               sky130_fd_sc_hd__ss_100C_1v60 already exists.                    
+[12:09:43] [W] [STA-1140]                                        openroad.py:314
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346                
+               a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref                
+               /sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v9                
+               5.lib line 1, library                                            
+               sky130_fd_sc_hd__ff_n40C_1v95 already exists.                    
+[12:35:51] [W] [RSZ-0062] Unable to repair all setup violations. openroad.py:314
+[12:37:19] [W] [RSZ-0064] Unable to repair all hold checks       openroad.py:314
+               within margin.                                                   
+[12:37:23] [V] Running 'OpenROAD.STAMidPNR-2' at                    step.py:1141
+               'runs/p7_sky130/38-openroad-stamidpnr-2'…                        
+[12:37:23] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/38-openroad-stamidpnr-2/openroad-sta             
+               midpnr-2.log'…                                                   
+[12:37:33] [V] Running 'OpenROAD.GlobalRouting' at                  step.py:1141
+               'runs/p7_sky130/39-openroad-globalrouting'…                      
+[12:37:33] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/39-openroad-globalrouting/openroad-g             
+               lobalrouting.log'…                                               
+[12:37:37] [V] Running 'OpenROAD.CheckAntennas' at                  step.py:1141
+               'runs/p7_sky130/40-openroad-checkantennas'…                      
+[12:37:37] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/40-openroad-checkantennas/openroad-c             
+               heckantennas.log'…                                               
+[12:37:46] [I] Gating variable for step                        sequential.py:362
+               'OpenROAD.RepairDesignPostGRT' set to 'False'-                   
+               the step will be skipped.                                        
+[12:37:46] [I] Skipping step 'Repair Design (Post-Global       sequential.py:370
+               Routing)'…                                                       
+[12:37:46] [V] Running 'Odb.DiodesOnPorts' at                       step.py:1141
+               'runs/p7_sky130/41-odb-diodesonports'…                           
+[12:37:46] [I] 'DIODE_ON_PORTS' is set to 'none': skipping            odb.py:820
+               'Odb.DiodesOnPorts'…                                             
+[12:37:46] [I] Gating variable for step                        sequential.py:362
+               'Odb.HeuristicDiodeInsertion' set to 'False'-                    
+               the step will be skipped.                                        
+[12:37:46] [I] Skipping step 'Heuristic Diode Insertion'…      sequential.py:370
+[12:37:46] [V] Running 'OpenROAD.RepairAntennas' at                 step.py:1141
+               'runs/p7_sky130/42-openroad-repairantennas'…                     
+[12:37:46] [V] Running 'OpenROAD.DiodeInsertion' at                 step.py:1141
+               'runs/p7_sky130/42-openroad-repairantennas/1-openroa             
+               d-diodeinsertion'…                                               
+[12:37:46] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/42-openroad-repairantennas/1-openroa             
+               d-diodeinsertion/openroad-diodeinsertion.log'…                   
+[12:38:22] [V] Running 'OpenROAD.CheckAntennas' at                  step.py:1141
+               'runs/p7_sky130/42-openroad-repairantennas/2-openroa             
+               d-checkantennas'…                                                
+[12:38:22] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/42-openroad-repairantennas/2-openroa             
+               d-checkantennas/openroad-checkantennas.log'…                     
+[12:38:31] [I] Gating variable for step                        sequential.py:362
+               'OpenROAD.ResizerTimingPostGRT' set to 'False'-                  
+               the step will be skipped.                                        
+[12:38:31] [I] Skipping step 'Resizer Timing Optimizations     sequential.py:370
+               (Post-Global Routing)'…                                          
+[12:38:31] [V] Running 'OpenROAD.STAMidPNR-3' at                    step.py:1141
+               'runs/p7_sky130/43-openroad-stamidpnr-3'…                        
+[12:38:31] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/43-openroad-stamidpnr-3/openroad-sta             
+               midpnr-3.log'…                                                   
+[12:38:40] [V] Running 'OpenROAD.DetailedRouting' at                step.py:1141
+               'runs/p7_sky130/44-openroad-detailedrouting'…                    
+[12:38:40] [I] Running TritonRoute with 16 threads…             openroad.py:2004
+[12:38:40] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/44-openroad-detailedrouting/openroad             
+               -detailedrouting.log'…                                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer mcon                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer mcon                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via                            
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via                            
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via2                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via2                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via3                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via3                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via4                           
+[12:38:40] [W] [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is    openroad.py:314
+               not supported. Skipping for layer via4                           
+[12:43:14] [V] Running 'Odb.RemoveRoutingObstructions' at           step.py:1141
+               'runs/p7_sky130/45-odb-removeroutingobstructions'…               
+[12:43:14] [I] 'ROUTING_OBSTRUCTIONS' is not defined. Skipping        odb.py:589
+               'Odb.RemoveRoutingObstructions'…                                 
+[12:43:14] [V] Running 'OpenROAD.CheckAntennas-1' at                step.py:1141
+               'runs/p7_sky130/46-openroad-checkantennas-1'…                    
+[12:43:14] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/46-openroad-checkantennas-1/openroad             
+               -checkantennas-1.log'…                                           
+[12:43:21] [V] Running 'Checker.TrDRC' at                           step.py:1141
+               'runs/p7_sky130/47-checker-trdrc'…                               
+[12:43:21] [I] Check for Routing DRC errors clear.                checker.py:131
+[12:43:21] [V] Running 'Odb.ReportDisconnectedPins' at              step.py:1141
+               'runs/p7_sky130/48-odb-reportdisconnectedpins'…                  
+[12:43:21] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/48-odb-reportdisconnectedpins/odb-re             
+               portdisconnectedpins.log'…                                       
+[12:43:22] [V] Running 'Checker.DisconnectedPins' at                step.py:1141
+               'runs/p7_sky130/49-checker-disconnectedpins'…                    
+[12:43:22] [I] Check for critical disconnected pins clear.        checker.py:131
+[12:43:22] [V] Running 'Odb.ReportWireLength' at                    step.py:1141
+               'runs/p7_sky130/50-odb-reportwirelength'…                        
+[12:43:22] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/50-odb-reportwirelength/odb-reportwi             
+               relength.log'…                                                   
+[12:43:23] [V] Running 'Checker.WireLength' at                      step.py:1141
+               'runs/p7_sky130/51-checker-wirelength'…                          
+[12:43:23] [W] Threshold for Threshold-surpassing long wires is   checker.py:108
+               not set. The checker will be skipped.                            
+[12:43:23] [V] Running 'OpenROAD.FillInsertion' at                  step.py:1141
+               'runs/p7_sky130/52-openroad-fillinsertion'…                      
+[12:43:23] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/52-openroad-fillinsertion/openroad-f             
+               illinsertion.log'…                                               
+[12:43:25] [V] Running 'Odb.CellFrequencyTables' at                 step.py:1141
+               'runs/p7_sky130/53-odb-cellfrequencytables'…                     
+[12:43:25] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/53-odb-cellfrequencytables/buffer_li             
+               st.txt'…                                                         
+[12:43:25] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/53-odb-cellfrequencytables/odb-cellf             
+               requencytables.log'…                                             
+[12:43:27] [V] Running 'OpenROAD.RCX' at                            step.py:1141
+               'runs/p7_sky130/54-openroad-rcx'…                                
+[12:43:27] [I] Running RCX for corners matching nom_*           openroad.py:2147
+               (/home/sathvik/asic_work/rv32i_core_bus/asic_sky                 
+               130_bus/runs/p7_sky130/54-openroad-rcx/nom/rcx.l                 
+               og)…                                                             
+[12:43:27] [I] Running RCX for corners matching min_*           openroad.py:2147
+               (/home/sathvik/asic_work/rv32i_core_bus/asic_sky                 
+               130_bus/runs/p7_sky130/54-openroad-rcx/min/rcx.l                 
+               og)…                                                             
+[12:43:27] [I] Running RCX for corners matching max_*           openroad.py:2147
+               (/home/sathvik/asic_work/rv32i_core_bus/asic_sky                 
+               130_bus/runs/p7_sky130/54-openroad-rcx/max/rcx.l                 
+               og)…                                                             
+[12:43:27] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/54-openroad-rcx/nom/rcx.log'…                    
+[12:43:27] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/54-openroad-rcx/min/rcx.log'…                    
+[12:43:27] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/54-openroad-rcx/max/rcx.log'…                    
+[12:43:30] [I] Finished RCX for corners matching nom_*.         openroad.py:2156
+[12:43:30] [I] Finished RCX for corners matching min_*.         openroad.py:2156
+[12:43:30] [I] Finished RCX for corners matching max_*.         openroad.py:2156
+[12:43:30] [V] Running 'OpenROAD.STAPostPNR' at                     step.py:1141
+               'runs/p7_sky130/55-openroad-stapostpnr'…                         
+[12:43:30] [I] Starting STA for the nom_tt_025C_1v80 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Starting STA for the nom_ss_100C_1v60 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Starting STA for the nom_ff_n40C_1v95 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/nom_tt_025C_1             
+               v80/sta.log'…                                                    
+[12:43:30] [I] Starting STA for the min_tt_025C_1v80 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/nom_ss_100C_1             
+               v60/sta.log'…                                                    
+[12:43:30] [I] Starting STA for the min_ss_100C_1v60 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Starting STA for the min_ff_n40C_1v95 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/min_tt_025C_1             
+               v80/sta.log'…                                                    
+[12:43:30] [I] Starting STA for the max_tt_025C_1v80 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/nom_ff_n40C_1             
+               v95/sta.log'…                                                    
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/min_ss_100C_1             
+               v60/sta.log'…                                                    
+[12:43:30] [I] Starting STA for the max_ss_100C_1v60 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Starting STA for the max_ff_n40C_1v95 timing      openroad.py:749
+               corner…                                                          
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/min_ff_n40C_1             
+               v95/sta.log'…                                                    
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/max_tt_025C_1             
+               v80/sta.log'…                                                    
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/max_ff_n40C_1             
+               v95/sta.log'…                                                    
+[12:43:30] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/max_ss_100C_1             
+               v60/sta.log'…                                                    
+[12:43:50] [I] Finished STA for the min_tt_025C_1v80 timing      openroad.py:764
+               corner.                                                          
+[12:43:50] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/min_tt_025C_1             
+               v80/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the min_ff_n40C_1v95 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/min_ff_n40C_1             
+               v95/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the nom_ff_n40C_1v95 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Finished STA for the nom_tt_025C_1v80 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/nom_ff_n40C_1             
+               v95/filter_unannotated.log'…                                     
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/nom_tt_025C_1             
+               v80/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the min_ss_100C_1v60 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/min_ss_100C_1             
+               v60/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the nom_ss_100C_1v60 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/nom_ss_100C_1             
+               v60/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the max_ff_n40C_1v95 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/max_ff_n40C_1             
+               v95/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the max_tt_025C_1v80 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/max_tt_025C_1             
+               v80/filter_unannotated.log'…                                     
+[12:43:51] [I] Finished STA for the max_ss_100C_1v60 timing      openroad.py:764
+               corner.                                                          
+[12:43:51] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/55-openroad-stapostpnr/max_ss_100C_1             
+               v60/filter_unannotated.log'…                                     
+[12:43:52] [V] Running 'OpenROAD.IRDropReport' at                   step.py:1141
+               'runs/p7_sky130/56-openroad-irdropreport'…                       
+[12:43:52] [W] 'VSRC_LOC_FILES' was not given a value, which    openroad.py:2249
+               may make the results of IR drop analysis                         
+               inaccurate. If you are not integrating a                         
+               top-level chip for manufacture, you may ignore                   
+               this warning, otherwise, see the documentation                   
+               for 'VSRC_LOC_FILES'.                                            
+[12:43:53] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/56-openroad-irdropreport/openroad-ir             
+               dropreport.log'…                                                 
+[12:44:02] [V] + analyze_power_grid -net VPWR -voltage_file     openroad.py:2261
+               /home/sathvik/asic_work/rv32i_core_bus/asic_sky1                 
+               30_bus/runs/p7_sky130/56-openroad-irdropreport/n                 
+               et-VPWR.csv                                                      
+               [INFO PSM-0040] All shapes on net VPWR are                       
+               connected.                                                       
+               ########## IR report #################                           
+               Net              : VPWR                                          
+               Corner           : nom_tt_025C_1v80                              
+               Total power      : 9.71e-03 W                                    
+               Supply voltage   : 1.80e+00 V                                    
+               Worstcase voltage: 1.80e+00 V                                    
+               Average voltage  : 1.80e+00 V                                    
+               Average IR drop  : 7.64e-05 V                                    
+               Worstcase IR drop: 3.28e-04 V                                    
+               Percentage drop  : 0.02 %                                        
+               ######################################                           
+               + analyze_power_grid -net VGND -voltage_file                     
+               /home/sathvik/asic_work/rv32i_core_bus/asic_sky1                 
+               30_bus/runs/p7_sky130/56-openroad-irdropreport/n                 
+               et-VGND.csv                                                      
+               [INFO PSM-0040] All shapes on net VGND are                       
+               connected.                                                       
+               ########## IR report #################                           
+               Net              : VGND                                          
+               Corner           : nom_tt_025C_1v80                              
+               Total power      : 9.71e-03 W                                    
+               Supply voltage   : 0.00e+00 V                                    
+               Worstcase voltage: 3.52e-04 V                                    
+               Average voltage  : 7.48e-05 V                                    
+               Average IR drop  : 7.48e-05 V                                    
+               Worstcase IR drop: 3.52e-04 V                                    
+               Percentage drop  : 0.02 %                                        
+               ######################################                           
+                                                                                
+[12:44:02] [V] Running 'Magic.StreamOut' at                         step.py:1141
+               'runs/p7_sky130/57-magic-streamout'…                             
+[12:44:02] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/57-magic-streamout/magic-streamout.l             
+               og'…                                                             
+[12:44:11] [V] Running 'KLayout.StreamOut' at                       step.py:1141
+               'runs/p7_sky130/58-klayout-streamout'…                           
+[12:44:11] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/58-klayout-streamout/klayout-streamo             
+               ut.log'…                                                         
+[12:44:13] [V] Running 'KLayout.Render' at                          step.py:1141
+               'runs/p7_sky130/59-klayout-render'…                              
+[12:44:13] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/59-klayout-render/klayout-render.log             
+               '…                                                               
+[12:44:15] [V] Running 'Magic.WriteLEF' at                          step.py:1141
+               'runs/p7_sky130/60-magic-writelef'…                              
+[12:44:15] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/60-magic-writelef/magic-writelef.log             
+               '…                                                               
+[12:44:28] [V] Running 'Odb.CheckDesignAntennaProperties' at        step.py:1141
+               'runs/p7_sky130/61-odb-checkdesignantennaproperties'             
+               …                                                                
+[12:44:28] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/61-odb-checkdesignantennaproperties/             
+               odb-checkdesignantennaproperties.log'…                           
+[12:44:29] [W] Cell 'rv32i_core_bus' has (2) output pin(s) without     odb.py:71
+               antenna diffusion information. They might not be                 
+               driven.                                                          
+[12:44:29] [V] Running 'KLayout.XOR' at                             step.py:1141
+               'runs/p7_sky130/62-klayout-xor'…                                 
+[12:44:29] [I] Running XOR with 16 threads…                       klayout.py:401
+[12:44:29] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/62-klayout-xor/klayout-xor.log'…                 
+[12:44:40] [V] Running 'Checker.XOR' at                             step.py:1141
+               'runs/p7_sky130/63-checker-xor'…                                 
+[12:44:40] [I] Check for XOR differences clear.                   checker.py:131
+[12:44:40] [V] Running 'Magic.DRC' at                               step.py:1141
+               'runs/p7_sky130/64-magic-drc'…                                   
+[12:44:40] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/64-magic-drc/magic-drc.log'…                     
+[12:46:23] [V] Running 'KLayout.DRC' at                             step.py:1141
+               'runs/p7_sky130/65-klayout-drc'…                                 
+[12:46:23] [I] Running KLayout DRC with 16 threads…               klayout.py:578
+[12:46:23] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/65-klayout-drc/klayout-drc.log'…                 
+[12:48:08] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/65-klayout-drc/xml_drc_report_to_jso             
+               n.log'…                                                          
+[12:48:08] [V] Running 'Checker.MagicDRC' at                        step.py:1141
+               'runs/p7_sky130/66-checker-magicdrc'…                            
+[12:48:08] [I] Check for Magic DRC errors clear.                  checker.py:131
+[12:48:08] [V] Running 'Checker.KLayoutDRC' at                      step.py:1141
+               'runs/p7_sky130/67-checker-klayoutdrc'…                          
+[12:48:08] [I] Check for KLayout DRC errors clear.                checker.py:131
+[12:48:08] [V] Running 'Magic.SpiceExtraction' at                   step.py:1141
+               'runs/p7_sky130/68-magic-spiceextraction'…                       
+[12:48:08] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/68-magic-spiceextraction/magic-spice             
+               extraction.log'…                                                 
+[12:48:25] [V] Running 'Checker.IllegalOverlap' at                  step.py:1141
+               'runs/p7_sky130/69-checker-illegaloverlap'…                      
+[12:48:25] [I] Check for Magic Illegal Overlap errors clear.      checker.py:131
+[12:48:25] [V] Running 'Netgen.LVS' at                              step.py:1141
+               'runs/p7_sky130/70-netgen-lvs'…                                  
+[12:48:25] [I] Logging subprocess to                                step.py:1339
+               'runs/p7_sky130/70-netgen-lvs/netgen-lvs.log'…                   
+[12:48:29] [V] Running 'Checker.LVS' at                             step.py:1141
+               'runs/p7_sky130/71-checker-lvs'…                                 
+[12:48:29] [I] Check for LVS errors clear.                        checker.py:131
+[12:48:29] [I] Gating variable for step 'Yosys.EQY' set to     sequential.py:362
+               'False'- the step will be skipped.                               
+[12:48:29] [I] Skipping step 'Equivalence Check'…              sequential.py:370
+[12:48:29] [V] Running 'Checker.SetupViolations' at                 step.py:1141
+               'runs/p7_sky130/72-checker-setupviolations'…                     
+[12:48:29] [W] Setup violations found in the following corners:   checker.py:626
+               * max_ss_100C_1v60                                               
+               * min_ss_100C_1v60                                               
+               * nom_ss_100C_1v60                                               
+[12:48:29] [V] No setup violations found                          checker.py:628
+[12:48:29] [V] Running 'Checker.HoldViolations' at                  step.py:1141
+               'runs/p7_sky130/73-checker-holdviolations'…                      
+[12:48:29] [V] No hold violations found                           checker.py:628
+[12:48:29] [V] Running 'Checker.MaxSlewViolations' at               step.py:1141
+               'runs/p7_sky130/74-checker-maxslewviolations'…                   
+[12:48:30] [W] Max Slew violations found in the following         checker.py:626
+               corners:                                                         
+               * max_ff_n40C_1v95                                               
+               * max_ss_100C_1v60                                               
+               * max_tt_025C_1v80                                               
+               * min_ff_n40C_1v95                                               
+               * min_ss_100C_1v60                                               
+               * min_tt_025C_1v80                                               
+               * nom_ff_n40C_1v95                                               
+               * nom_ss_100C_1v60                                               
+               * nom_tt_025C_1v80                                               
+[12:48:30] [V] No max slew violations found                       checker.py:628
+[12:48:30] [V] Running 'Checker.MaxCapViolations' at                step.py:1141
+               'runs/p7_sky130/75-checker-maxcapviolations'…                    
+[12:48:30] [W] Max Cap violations found in the following corners: checker.py:626
+               * max_ss_100C_1v60                                               
+               * min_ss_100C_1v60                                               
+               * nom_ss_100C_1v60                                               
+[12:48:30] [V] No max cap violations found                        checker.py:628
+[12:48:30] [V] Running 'Misc.ReportManufacturability' at            step.py:1141
+               'runs/p7_sky130/76-misc-reportmanufacturability'…                
+[12:48:30] [I] Saving views to                                      state.py:209
+               '/home/sathvik/asic_work/rv32i_core_bus/asic_sky130_             
+               bus/runs/p7_sky130/final'…                                       
+[12:48:30] [I] Flow complete.                                  sequential.py:413
+
+
+[12:48:30] [W] The following warnings were generated by the flow:    flow.py:699
+[12:48:30] [W] [Checker.LintWarnings] 449 Lint warnings found.       flow.py:701
+[12:48:30] [W] [OpenROAD.CheckSDCFiles] 'PNR_SDC_FILE' is not        flow.py:701
+               defined. Using generic fallback SDC for OpenROAD PnR             
+               steps.                                                           
+[12:48:30] [W] [OpenROAD.CheckSDCFiles] 'SIGNOFF_SDC_FILE' is not    flow.py:701
+               defined. Using generic fallback SDC for OpenROAD PnR             
+               steps.                                                           
+[12:48:30] [W] [OpenROAD.GlobalPlacement] [GRT-0281] Net clk has a   flow.py:701
+               large fanout of 2319 terminals.                                  
+[12:48:30] [W] [OpenROAD.RepairDesignPostGPL] [STA-1140]             flow.py:701
+               /home/sathvik/.ciel/ciel/sky130/versions/8afc8346a57f            
+               e1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_            
+               fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib line              
+               1, library sky130_fd_sc_hd__tt_025C_1v80 already                 
+               exists. (and 17 similar warnings)                                
+[12:48:30] [W] [OpenROAD.RepairDesignPostGPL] [RSZ-0020] found 2     flow.py:701
+               floating nets.                                                   
+[12:48:30] [W] [OpenROAD.ResizerTimingPostCTS] [RSZ-0062] Unable to  flow.py:701
+               repair all setup violations.                                     
+[12:48:30] [W] [OpenROAD.ResizerTimingPostCTS] [RSZ-0064] Unable to  flow.py:701
+               repair all hold checks within margin.                            
+[12:48:30] [W] [OpenROAD.DetailedRouting] [DRT-0349] LEF58_ENCLOSURE flow.py:701
+               with no CUTCLASS is not supported. Skipping for layer            
+               mcon (and 9 similar warnings)                                    
+[12:48:30] [W] [Checker.WireLength] Threshold for                    flow.py:701
+               Threshold-surpassing long wires is not set. The                  
+               checker will be skipped.                                         
+[12:48:30] [W] [OpenROAD.IRDropReport] 'VSRC_LOC_FILES' was not      flow.py:701
+               given a value, which may make the results of IR drop             
+               analysis inaccurate. If you are not integrating a                
+               top-level chip for manufacture, you may ignore this              
+               warning, otherwise, see the documentation for                    
+               'VSRC_LOC_FILES'.                                                
+[12:48:30] [W] [Odb.CheckDesignAntennaProperties] Cell               flow.py:701
+               'rv32i_core_bus' has (2) output pin(s) without                   
+               antenna diffusion information. They might not be                 
+               driven.                                                          
+[12:48:30] [W] [Checker.SetupViolations] Setup violations found in   flow.py:701
+               the following corners:                                           
+               * max_ss_100C_1v60                                               
+               * min_ss_100C_1v60                                               
+               * nom_ss_100C_1v60                                               
+[12:48:30] [W] [Checker.MaxSlewViolations] Max Slew violations found flow.py:701
+               in the following corners:                                        
+               * max_ff_n40C_1v95                                               
+               * max_ss_100C_1v60                                               
+               * max_tt_025C_1v80                                               
+               * min_ff_n40C_1v95                                               
+               * min_ss_100C_1v60                                               
+               * min_tt_025C_1v80                                               
+               * nom_ff_n40C_1v95                                               
+               * nom_ss_100C_1v60                                               
+               * nom_tt_025C_1v80                                               
+[12:48:30] [W] [Checker.MaxCapViolations] Max Cap violations found   flow.py:701
+               in the following corners:                                        
+               * max_ss_100C_1v60                                               
+               * min_ss_100C_1v60                                               
+               * nom_ss_100C_1v60                                               
