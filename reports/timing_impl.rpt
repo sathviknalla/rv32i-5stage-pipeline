@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Tue Dec 22 19:36:20 2026
+| Date         : Wed Dec 23 06:40:13 2026
 | Host         : Lap running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -file reports/timing_impl.rpt
 | Design       : rv32i_core
@@ -54,7 +54,7 @@ Table of Contents
 3. checking pulse_width_clock (0)
 4. checking unconstrained_internal_endpoints (0)
 5. checking no_input_delay (65)
-6. checking no_output_delay (101)
+6. checking no_output_delay (0)
 7. checking multiple_clock (0)
 8. checking generated_clocks (0)
 9. checking loops (0)
@@ -91,9 +91,9 @@ Table of Contents
  There are 0 input ports with no input delay but user has a false path constraint.
 
 
-6. checking no_output_delay (101)
----------------------------------
- There are 101 ports with no output delay specified. (HIGH)
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
 
  There are 0 ports with no output delay but user has a false path constraint
 
@@ -138,7 +138,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-      1.002        0.000                      0                 1633        0.127        0.000                      0                 1633        4.250        0.000                       0                   691  
+      0.448        0.000                      0                 1734        0.148        0.000                      0                 1734        3.750        0.000                       0                   691  
 
 
 All user specified timing constraints are met.
@@ -151,7 +151,7 @@ All user specified timing constraints are met.
 
 Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
 -----  ------------       ----------      --------------
-clk    {0.000 5.500}      11.000          90.909          
+clk    {0.000 5.000}      10.000          100.000         
 
 
 ------------------------------------------------------------------------------------------------
@@ -161,7 +161,7 @@ clk    {0.000 5.500}      11.000          90.909
 
 Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
 -----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-clk                 1.002        0.000                      0                 1633        0.127        0.000                      0                 1633        4.250        0.000                       0                   691  
+clk                 0.448        0.000                      0                 1734        0.148        0.000                      0                 1734        3.750        0.000                       0                   691  
 
 
 ------------------------------------------------------------------------------------------------
@@ -192,27 +192,27 @@ Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing 
 From Clock:  clk
   To Clock:  clk
 
-Setup :            0  Failing Endpoints,  Worst Slack        1.002ns,  Total Violation        0.000ns
-Hold  :            0  Failing Endpoints,  Worst Slack        0.127ns,  Total Violation        0.000ns
-PW    :            0  Failing Endpoints,  Worst Slack        4.250ns,  Total Violation        0.000ns
+Setup :            0  Failing Endpoints,  Worst Slack        0.448ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.148ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        3.750ns,  Total Violation        0.000ns
 ---------------------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             1.002ns  (required time - arrival time)
-  Source:                 MEM_WB/RegWrite_out_reg/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.500ns period=11.000ns})
-  Destination:            EX_MEM/alu_result_out_reg[23]/D
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.500ns period=11.000ns})
+Slack (MET) :             0.448ns  (required time - arrival time)
+  Source:                 EX_MEM/rd_addr_out_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            EX_MEM/cond_out_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            11.000ns  (clk rise@11.000ns - clk rise@0.000ns)
-  Data Path Delay:        9.942ns  (logic 3.006ns (30.236%)  route 6.936ns (69.764%))
-  Logic Levels:           14  (CARRY4=5 LUT2=2 LUT3=1 LUT4=1 LUT6=5)
-  Clock Path Skew:        -0.052ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    1.496ns = ( 12.496 - 11.000 ) 
-    Source Clock Delay      (SCD):    1.627ns
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        9.497ns  (logic 2.889ns (30.419%)  route 6.608ns (69.581%))
+  Logic Levels:           12  (CARRY4=4 LUT2=2 LUT3=1 LUT6=5)
+  Clock Path Skew:        -0.048ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.502ns = ( 11.502 - 10.000 ) 
+    Source Clock Delay      (SCD):    1.629ns
     Clock Pessimism Removal (CPR):    0.079ns
   Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
     Total System Jitter     (TSJ):    0.071ns
@@ -224,59 +224,54 @@ Slack (MET) :             1.002ns  (required time - arrival time)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=690, unset)          1.627     1.627    MEM_WB/clk
-    SLICE_X31Y78         FDRE                                         r  MEM_WB/RegWrite_out_reg/C
+                         net (fo=690, unset)          1.629     1.629    EX_MEM/clk
+    SLICE_X31Y80         FDRE                                         r  EX_MEM/rd_addr_out_reg[1]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X31Y78         FDRE (Prop_fdre_C_Q)         0.456     2.083 r  MEM_WB/RegWrite_out_reg/Q
-                         net (fo=4, routed)           1.211     3.294    MEM_WB/reg_write_wb
-    SLICE_X31Y78         LUT6 (Prop_lut6_I0_O)        0.124     3.418 r  MEM_WB/write_data_out[31]_i_12/O
-                         net (fo=5, routed)           0.915     4.333    MEM_WB/p_4_in
-    SLICE_X31Y78         LUT6 (Prop_lut6_I1_O)        0.124     4.457 r  MEM_WB/write_data_out[31]_i_5/O
-                         net (fo=32, routed)          1.199     5.656    EX_MEM/write_data_out_reg[28]_0
-    SLICE_X32Y65         LUT6 (Prop_lut6_I4_O)        0.124     5.780 r  EX_MEM/write_data_out[7]_i_1/O
-                         net (fo=2, routed)           0.849     6.629    ID_EX/forwarded_rs2[7]
-    SLICE_X39Y67         LUT3 (Prop_lut3_I2_O)        0.118     6.747 r  ID_EX/i__carry_i_11/O
-                         net (fo=4, routed)           0.443     7.190    ID_EX/src_b[7]
-    SLICE_X40Y68         LUT2 (Prop_lut2_I1_O)        0.326     7.516 r  ID_EX/result0_carry__0_i_10/O
-                         net (fo=8, routed)           0.827     8.344    ID_EX/alu_in_b[7]
-    SLICE_X43Y70         LUT2 (Prop_lut2_I1_O)        0.124     8.468 r  ID_EX/result0_carry__0_i_5/O
-                         net (fo=1, routed)           0.000     8.468    ALU/alu_result_out[4]_i_6_1[3]
-    SLICE_X43Y70         CARRY4 (Prop_carry4_S[3]_CO[3])
-                                                      0.401     8.869 r  ALU/result0_carry__0/CO[3]
-                         net (fo=1, routed)           0.000     8.869    ALU/result0_carry__0_n_0
-    SLICE_X43Y71         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     8.983 r  ALU/result0_carry__1/CO[3]
-                         net (fo=1, routed)           0.000     8.983    ALU/result0_carry__1_n_0
-    SLICE_X43Y72         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     9.097 r  ALU/result0_carry__2/CO[3]
-                         net (fo=1, routed)           0.000     9.097    ALU/result0_carry__2_n_0
-    SLICE_X43Y73         CARRY4 (Prop_carry4_CI_CO[3])
-                                                      0.114     9.211 r  ALU/result0_carry__3/CO[3]
-                         net (fo=1, routed)           0.000     9.211    ALU/result0_carry__3_n_0
-    SLICE_X43Y74         CARRY4 (Prop_carry4_CI_O[3])
-                                                      0.313     9.524 r  ALU/result0_carry__4/O[3]
-                         net (fo=1, routed)           0.476     9.999    ALU/data0[23]
-    SLICE_X45Y74         LUT4 (Prop_lut4_I1_O)        0.306    10.305 r  ALU/alu_result_out[23]_i_6/O
-                         net (fo=1, routed)           0.478    10.784    ID_EX/alu_result_out_reg[23]
-    SLICE_X48Y75         LUT6 (Prop_lut6_I1_O)        0.124    10.908 r  ID_EX/alu_result_out[23]_i_2/O
-                         net (fo=1, routed)           0.537    11.445    ID_EX/alu_result_out[23]_i_2_n_0
-    SLICE_X48Y75         LUT6 (Prop_lut6_I0_O)        0.124    11.569 r  ID_EX/alu_result_out[23]_i_1/O
-                         net (fo=1, routed)           0.000    11.569    EX_MEM/D[23]
-    SLICE_X48Y75         FDRE                                         r  EX_MEM/alu_result_out_reg[23]/D
+    SLICE_X31Y80         FDRE (Prop_fdre_C_Q)         0.419     2.048 f  EX_MEM/rd_addr_out_reg[1]/Q
+                         net (fo=5, routed)           0.843     2.891    EX_MEM/rd_addr_out_reg[4]_0[1]
+    SLICE_X30Y80         LUT6 (Prop_lut6_I1_O)        0.299     3.190 f  EX_MEM/write_data_out[31]_i_9/O
+                         net (fo=8, routed)           0.895     4.085    EX_MEM/p_7_in
+    SLICE_X30Y79         LUT6 (Prop_lut6_I1_O)        0.124     4.209 f  EX_MEM/write_data_out[31]_i_4/O
+                         net (fo=32, routed)          1.282     5.491    EX_MEM/write_data_out[31]_i_4_n_0
+    SLICE_X37Y74         LUT6 (Prop_lut6_I3_O)        0.124     5.615 r  EX_MEM/write_data_out[1]_i_1/O
+                         net (fo=3, routed)           0.680     6.295    ID_EX/forwarded_rs2[1]
+    SLICE_X40Y75         LUT3 (Prop_lut3_I2_O)        0.118     6.413 r  ID_EX/i__carry_i_20/O
+                         net (fo=3, routed)           0.729     7.142    ID_EX/src_b[1]
+    SLICE_X39Y77         LUT2 (Prop_lut2_I0_O)        0.351     7.493 r  ID_EX/i__carry_i_26/O
+                         net (fo=5, routed)           0.612     8.104    ID_EX/i__carry_i_26_n_0
+    SLICE_X36Y78         LUT2 (Prop_lut2_I1_O)        0.332     8.436 r  ID_EX/i__carry_i_8__0/O
+                         net (fo=1, routed)           0.000     8.436    BR/S[0]
+    SLICE_X36Y78         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.532     8.968 r  BR/cond0_inferred__1/i__carry/CO[3]
+                         net (fo=1, routed)           0.000     8.968    BR/cond0_inferred__1/i__carry_n_0
+    SLICE_X36Y79         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.082 r  BR/cond0_inferred__1/i__carry__0/CO[3]
+                         net (fo=1, routed)           0.000     9.082    BR/cond0_inferred__1/i__carry__0_n_0
+    SLICE_X36Y80         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.196 r  BR/cond0_inferred__1/i__carry__1/CO[3]
+                         net (fo=1, routed)           0.000     9.196    BR/cond0_inferred__1/i__carry__1_n_0
+    SLICE_X36Y81         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114     9.310 r  BR/cond0_inferred__1/i__carry__2/CO[3]
+                         net (fo=1, routed)           1.075    10.386    ID_EX/cond_out_reg_0[0]
+    SLICE_X36Y75         LUT6 (Prop_lut6_I3_O)        0.124    10.510 r  ID_EX/cond_out_i_4/O
+                         net (fo=1, routed)           0.493    11.002    ID_EX/cond_out_i_4_n_0
+    SLICE_X36Y75         LUT6 (Prop_lut6_I5_O)        0.124    11.126 r  ID_EX/cond_out_i_1/O
+                         net (fo=1, routed)           0.000    11.126    EX_MEM/cond
+    SLICE_X36Y75         FDRE                                         r  EX_MEM/cond_out_reg/D
   -------------------------------------------------------------------    -------------------
 
-                         (clock clk rise edge)       11.000    11.000 r  
-                                                      0.000    11.000 r  clk (IN)
-                         net (fo=690, unset)          1.496    12.496    EX_MEM/clk
-    SLICE_X48Y75         FDRE                                         r  EX_MEM/alu_result_out_reg[23]/C
-                         clock pessimism              0.079    12.575    
-                         clock uncertainty           -0.035    12.540    
-    SLICE_X48Y75         FDRE (Setup_fdre_C_D)        0.031    12.571    EX_MEM/alu_result_out_reg[23]
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=690, unset)          1.502    11.502    EX_MEM/clk
+    SLICE_X36Y75         FDRE                                         r  EX_MEM/cond_out_reg/C
+                         clock pessimism              0.079    11.581    
+                         clock uncertainty           -0.035    11.546    
+    SLICE_X36Y75         FDRE (Setup_fdre_C_D)        0.029    11.575    EX_MEM/cond_out_reg
   -------------------------------------------------------------------
-                         required time                         12.571    
-                         arrival time                         -11.569    
+                         required time                         11.575    
+                         arrival time                         -11.126    
   -------------------------------------------------------------------
-                         slack                                  1.002    
+                         slack                                  0.448    
 
 
 
@@ -284,45 +279,46 @@ Slack (MET) :             1.002ns  (required time - arrival time)
 
 Min Delay Paths
 --------------------------------------------------------------------------------------
-Slack (MET) :             0.127ns  (arrival time - required time)
-  Source:                 MEM_WB/rd_addr_out_reg[1]/C
-                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.500ns period=11.000ns})
-  Destination:            RF/registers_reg_r2_0_31_18_23/RAMA/WADR1
-                            (rising edge-triggered cell RAMD32 clocked by clk  {rise@0.000ns fall@5.500ns period=11.000ns})
+Slack (MET) :             0.148ns  (arrival time - required time)
+  Source:                 IF_ID/instr_out_reg[13]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            ID_EX/imm_ext_out_reg[13]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             clk
   Path Type:              Hold (Min at Fast Process Corner)
   Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
-  Data Path Delay:        0.447ns  (logic 0.141ns (31.545%)  route 0.306ns (68.455%))
-  Logic Levels:           0  
-  Clock Path Skew:        0.011ns (DCD - SCD - CPR)
+  Data Path Delay:        0.252ns  (logic 0.186ns (73.783%)  route 0.066ns (26.217%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
     Destination Clock Delay (DCD):    0.826ns
-    Source Clock Delay      (SCD):    0.560ns
+    Source Clock Delay      (SCD):    0.558ns
     Clock Pessimism Removal (CPR):    0.255ns
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=690, unset)          0.560     0.560    MEM_WB/clk
-    SLICE_X31Y77         FDRE                                         r  MEM_WB/rd_addr_out_reg[1]/C
+                         net (fo=690, unset)          0.558     0.558    IF_ID/clk
+    SLICE_X32Y73         FDRE                                         r  IF_ID/instr_out_reg[13]/C
   -------------------------------------------------------------------    -------------------
-    SLICE_X31Y77         FDRE (Prop_fdre_C_Q)         0.141     0.701 r  MEM_WB/rd_addr_out_reg[1]/Q
-                         net (fo=98, routed)          0.306     1.007    RF/registers_reg_r2_0_31_18_23/ADDRD1
-    SLICE_X30Y76         RAMD32                                       r  RF/registers_reg_r2_0_31_18_23/RAMA/WADR1
+    SLICE_X32Y73         FDRE (Prop_fdre_C_Q)         0.141     0.699 r  IF_ID/instr_out_reg[13]/Q
+                         net (fo=6, routed)           0.066     0.765    IF_ID/Q[6]
+    SLICE_X33Y73         LUT5 (Prop_lut5_I3_O)        0.045     0.810 r  IF_ID/imm_ext_out[13]_i_1/O
+                         net (fo=1, routed)           0.000     0.810    ID_EX/imm_ext_out_reg[31]_1[13]
+    SLICE_X33Y73         FDRE                                         r  ID_EX/imm_ext_out_reg[13]/D
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)        0.000     0.000 r  
                                                       0.000     0.000 r  clk (IN)
-                         net (fo=690, unset)          0.826     0.826    RF/registers_reg_r2_0_31_18_23/WCLK
-    SLICE_X30Y76         RAMD32                                       r  RF/registers_reg_r2_0_31_18_23/RAMA/CLK
+                         net (fo=690, unset)          0.826     0.826    ID_EX/clk
+    SLICE_X33Y73         FDRE                                         r  ID_EX/imm_ext_out_reg[13]/C
                          clock pessimism             -0.255     0.571    
-    SLICE_X30Y76         RAMD32 (Hold_ramd32_CLK_WADR1)
-                                                      0.309     0.880    RF/registers_reg_r2_0_31_18_23/RAMA
+    SLICE_X33Y73         FDRE (Hold_fdre_C_D)         0.091     0.662    ID_EX/imm_ext_out_reg[13]
   -------------------------------------------------------------------
-                         required time                         -0.880    
-                         arrival time                           1.007    
+                         required time                         -0.662    
+                         arrival time                           0.810    
   -------------------------------------------------------------------
-                         slack                                  0.127    
+                         slack                                  0.148    
 
 
 
@@ -331,14 +327,14 @@ Slack (MET) :             0.127ns  (arrival time - required time)
 Pulse Width Checks
 --------------------------------------------------------------------------------------
 Clock Name:         clk
-Waveform(ns):       { 0.000 5.500 }
-Period(ns):         11.000
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
 Sources:            { clk }
 
 Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
-Min Period        n/a     FDRE/C      n/a            1.000         11.000      10.000     SLICE_X32Y69  EX_MEM/ALUSrc_out_reg/C
-Low Pulse Width   Slow    RAMD32/CLK  n/a            1.250         5.500       4.250      SLICE_X34Y66  RF/registers_reg_r1_0_31_0_5/RAMA/CLK
-High Pulse Width  Slow    RAMD32/CLK  n/a            1.250         5.500       4.250      SLICE_X34Y66  RF/registers_reg_r1_0_31_0_5/RAMA/CLK
+Min Period        n/a     FDRE/C      n/a            1.000         10.000      9.000      SLICE_X32Y77  EX_MEM/ALUSrc_out_reg/C
+Low Pulse Width   Slow    RAMD32/CLK  n/a            1.250         5.000       3.750      SLICE_X38Y75  RF/registers_reg_r1_0_31_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK  n/a            1.250         5.000       3.750      SLICE_X38Y75  RF/registers_reg_r1_0_31_0_5/RAMA/CLK
 
 
 

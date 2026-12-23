@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Tue Dec 22 19:36:20 2026
+| Date         : Wed Dec 23 06:40:13 2026
 | Host         : Lap running 64-bit major release  (build 9200)
 | Command      : report_utilization -file reports/util_impl.rpt
 | Design       : rv32i_core
@@ -32,8 +32,8 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs                 | 1043 |     0 |          0 |     63400 |  1.65 |
-|   LUT as Logic             |  999 |     0 |          0 |     63400 |  1.58 |
+| Slice LUTs                 | 1050 |     0 |          0 |     63400 |  1.66 |
+|   LUT as Logic             | 1006 |     0 |          0 |     63400 |  1.59 |
 |   LUT as Memory            |   44 |     0 |          0 |     19000 |  0.23 |
 |     LUT as Distributed RAM |   44 |     0 |            |           |       |
 |     LUT as Shift Register  |    0 |     0 |            |           |       |
@@ -73,13 +73,13 @@ Table of Contents
 +--------------------------------------------+------+-------+------------+-----------+-------+
 |                  Site Type                 | Used | Fixed | Prohibited | Available | Util% |
 +--------------------------------------------+------+-------+------------+-----------+-------+
-| Slice                                      |  333 |     0 |          0 |     15850 |  2.10 |
-|   SLICEL                                   |  251 |     0 |            |           |       |
-|   SLICEM                                   |   82 |     0 |            |           |       |
-| LUT as Logic                               |  999 |     0 |          0 |     63400 |  1.58 |
-|   using O5 output only                     |    0 |       |            |           |       |
-|   using O6 output only                     |  820 |       |            |           |       |
-|   using O5 and O6                          |  179 |       |            |           |       |
+| Slice                                      |  328 |     0 |          0 |     15850 |  2.07 |
+|   SLICEL                                   |  242 |     0 |            |           |       |
+|   SLICEM                                   |   86 |     0 |            |           |       |
+| LUT as Logic                               | 1006 |     0 |          0 |     63400 |  1.59 |
+|   using O5 output only                     |    1 |       |            |           |       |
+|   using O6 output only                     |  833 |       |            |           |       |
+|   using O5 and O6                          |  172 |       |            |           |       |
 | LUT as Memory                              |   44 |     0 |          0 |     19000 |  0.23 |
 |   LUT as Distributed RAM                   |   44 |     0 |            |           |       |
 |     using O5 output only                   |    0 |       |            |           |       |
@@ -90,10 +90,10 @@ Table of Contents
 |     using O6 output only                   |    0 |       |            |           |       |
 |     using O5 and O6                        |    0 |       |            |           |       |
 | Slice Registers                            |  603 |     0 |          0 |    126800 |  0.48 |
-|   Register driven from within the Slice    |  240 |       |            |           |       |
-|   Register driven from outside the Slice   |  363 |       |            |           |       |
-|     LUT in front of the register is unused |  151 |       |            |           |       |
-|     LUT in front of the register is used   |  212 |       |            |           |       |
+|   Register driven from within the Slice    |  236 |       |            |           |       |
+|   Register driven from outside the Slice   |  367 |       |            |           |       |
+|     LUT in front of the register is unused |  161 |       |            |           |       |
+|     LUT in front of the register is used   |  206 |       |            |           |       |
 +--------------------------------------------+------+-------+------------+-----------+-------+
 
 

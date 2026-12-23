@@ -1,6 +1,6 @@
 {
   "DESIGN_NAME": "rv32i_core",
-  "VERILOG_FILES": ["dir::rv32i_core.v"],
+  "VERILOG_FILES": ["dir::../rv32i_core.v"],
   "CLOCK_PORT": "clk",
   "CLOCK_PERIOD": 20.0,
   "FP_CORE_UTIL": 40,
