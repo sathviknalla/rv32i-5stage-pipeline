@@ -11,7 +11,8 @@
 
 module rv32i_core_bus #(
     parameter [31:0] RESET_PC     = 32'h8000_0000,
-    parameter        FIX_LOAD_USE = 1
+    parameter        FIX_LOAD_USE = 1,
+    parameter        BRANCH_IN_EX = 0
 )(
     input  wire        clk,
     input  wire        rst,
@@ -82,10 +83,17 @@ module rv32i_core_bus #(
     // ------------------------------------------------------------------
     // Control/hazard/bus handshake signals
     // ------------------------------------------------------------------
-    wire pc_redirect = valid_mem && ((Branch_mem && cond_mem) || Jump_mem);
-    wire [31:0] redirect_target = (Jump_mem && ALUSrc_mem)
-                                ? {alu_result_mem[31:1], 1'b0}
-                                : pc_target_mem;
+    wire pc_redirect_mem = valid_mem && ((Branch_mem && cond_mem) || Jump_mem);
+    wire [31:0] redirect_target_mem = (Jump_mem && ALUSrc_mem)
+                                    ? {alu_result_mem[31:1], 1'b0}
+                                    : pc_target_mem;
+
+    // Forward declarations for EX-stage branch resolution
+    wire        pc_redirect_ex;
+    wire [31:0] redirect_target_ex;
+
+    wire        pc_redirect     = BRANCH_IN_EX ? pc_redirect_ex     : pc_redirect_mem;
+    wire [31:0] redirect_target = BRANCH_IN_EX ? redirect_target_ex : redirect_target_mem;
 
     // Data port handshake (valid only for real MEM instructions doing load/store)
     // dmem_done ensures a stalled store/load is accepted EXACTLY ONCE even if imem stalls.
@@ -267,6 +275,11 @@ module rv32i_core_bus #(
     wire cond_ex;
     branch_resolve BR (.branch_type(funct3_ex), .a(src_a), .b(src_b), .cond(cond_ex));
 
+    assign pc_redirect_ex     = valid_ex && ((Branch_ex && cond_ex) || Jump_ex);
+    assign redirect_target_ex = (Jump_ex && ALUSrc_ex)
+                              ? {alu_result_ex[31:1], 1'b0}
+                              : pc_target_ex;
+
     // WB mux
     always @(*) begin
         case (ResultSrc_wb)
@@ -356,12 +369,23 @@ module rv32i_core_bus #(
                     perf_br_flushes <= perf_br_flushes + 64'd1;
                     pc_if            <= pending_redirect ? pending_target : redirect_target;
                     pending_redirect <= 1'b0;
-                    // Flush IF/ID, ID/EX, EX/MEM
+                    // Flush IF/ID and ID/EX (2 stages for BRANCH_IN_EX=1)
                     pc_id <= 0; instr_id <= 32'h0000_0013; valid_id <= 1'b0;
                     pc_ex <= 0; instr_ex <= 32'h0000_0013; valid_ex <= 1'b0;
                     RegWrite_ex <= 0; MemRead_ex <= 0; MemWrite_ex <= 0; Branch_ex <= 0; Jump_ex <= 0;
-                    pc_mem <= 0; instr_mem <= 32'h0000_0013; valid_mem <= 1'b0;
-                    RegWrite_mem <= 0; MemRead_mem <= 0; MemWrite_mem <= 0; Branch_mem <= 0; Jump_mem <= 0;
+                    if (BRANCH_IN_EX) begin
+                        // Branch/JAL/JALR in EX advances into MEM so JAL/JALR writes rd and retires
+                        pc_mem <= pc_ex; instr_mem <= instr_ex; valid_mem <= valid_ex;
+                        alu_result_mem <= alu_result_ex; pc_target_mem <= pc_target_ex; pc_plus4_mem <= pc_ex + 32'd4;
+                        write_data_mem <= forwarded_rs2; imm_ext_mem <= imm_ext_ex; rd_addr_mem <= rd_addr_ex;
+                        RegWrite_mem <= RegWrite_ex; MemRead_mem <= MemRead_ex; MemWrite_mem <= MemWrite_ex;
+                        ResultSrc_mem <= ResultSrc_ex; funct3_mem <= funct3_ex;
+                        Branch_mem <= Branch_ex; Jump_mem <= Jump_ex; ALUSrc_mem <= ALUSrc_ex; cond_mem <= cond_ex;
+                    end else begin
+                        // BRANCH_IN_EX=0: also flush EX/MEM (3 stages)
+                        pc_mem <= 0; instr_mem <= 32'h0000_0013; valid_mem <= 1'b0;
+                        RegWrite_mem <= 0; MemRead_mem <= 0; MemWrite_mem <= 0; Branch_mem <= 0; Jump_mem <= 0;
+                    end
                 end else if (lu_stall) begin
                     perf_lu_stalls <= perf_lu_stalls + 64'd1;
                     // Hold PC & IF/ID; inject bubble into ID/EX

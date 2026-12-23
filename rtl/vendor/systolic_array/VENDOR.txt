@@ -1,0 +1,3 @@
+source_repo: https://github.com/sathviknalla/systolic-array
+commit: c5ffb2121837fe3b4cf4f48fa34fb8bb95f6edb1
+files: pe_cell.v, shiftbuf.v, requant_unit.v, skip_counter.v, cycle_ctrl.v, systolic_array.v, golden_model.py

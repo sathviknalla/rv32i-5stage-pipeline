@@ -1,0 +1,17 @@
+{
+  "DESIGN_NAME": "rv32i_core_bus",
+  "VERILOG_FILES": [
+    "dir::../rv32i_core.v",
+    "dir::../rtl/rv32i_core_bus.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 0,
+  "RUN_LVS": true,
+  "RUN_MAGIC_DRC": true,
+  "RUN_KLAYOUT_DRC": true,
+  "RUN_KLAYOUT_XOR": true,
+  "RUN_ANTENNA_REPAIR": true
+}

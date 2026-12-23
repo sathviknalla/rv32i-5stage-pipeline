@@ -1,0 +1,61 @@
+AXI-PATH FUNCTIONAL COVERAGE REPORT (rv32i_axi_wrap, BRANCH_IN_EX=1, 500 lockstep seeds + 38 ACT4 tests)
+Total retired instructions matched vs Spike: 140309
+  LUI   :    20059
+  AUIPC :     4454
+  JAL   :     4633
+  JALR  :      119
+  BEQ   :     1899
+  BNE   :     1938
+  BLT   :     1924
+  BGE   :     1936
+  BLTU  :     1929
+  BGEU  :     1929
+  LB    :     3030
+  LH    :     3033
+  LW    :    18666
+  LBU   :     3073
+  LHU   :     3028
+  SB    :     3751
+  SH    :     3713
+  SW    :    22384
+  ADDI  :    78334
+  SLTI  :     2641
+  SLTIU :     2607
+  XORI  :     2563
+  ORI   :     2602
+  ANDI  :     2645
+  SLLI  :     2374
+  SRLI  :     2409
+  SRAI  :     2550
+  ADD   :     3123
+  SUB   :     3257
+  SLL   :     3142
+  SLT   :     3125
+  SLTU  :     3134
+  XOR   :     3181
+  SRL   :     3197
+  SRA   :     3200
+  OR    :     3170
+  AND   :     3177
+  fwd_a.NONE  :   172453
+  fwd_a.MEM_WB:    18507
+  fwd_a.EX_MEM:    41507
+  fwd_b.NONE  :   187550
+  fwd_b.MEM_WB:    14106
+  fwd_b.EX_MEM:    30811
+  lu_stall    :     7071
+  redir_wait  :    70996
+  BEQ  T :      486
+  BEQ  NT:     1413
+  BNE  T :     1431
+  BNE  NT:      507
+  BLT  T :      725
+  BLT  NT:     1199
+  BGE  T :     1216
+  BGE  NT:      720
+  BLTU T :      721
+  BLTU NT:     1208
+  BGEU T :     1233
+  BGEU NT:      696
+COVERAGE TOTAL: 57/57 reachable bins hit (100.00%)
+HOLES: NONE

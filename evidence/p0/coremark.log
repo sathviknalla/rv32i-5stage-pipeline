@@ -1,0 +1,6 @@
+FIX_LOAD_USE=0         | 0x0,0x0,0x66       | PASS   |    1223142 |  0.8176 |  1.645 |     20659 |   159068
+FIX_LOAD_USE=1         | 0x0,0x0,0x66       | PASS   |    1223111 |  0.8176 |  1.645 |     20614 |   159066
+FIX_LOAD_USE=0         | 0x3415,0x3415,0x66 | PASS   |    1316545 |  0.7596 |  1.652 |     21124 |   172239
+FIX_LOAD_USE=1         | 0x3415,0x3415,0x66 | PASS   |    1316514 |  0.7596 |  1.651 |     21079 |   172239
+
+Saved evidence/step2/coremark_summary.txt and coremark_raw.log

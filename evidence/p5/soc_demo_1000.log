@@ -1,0 +1,3 @@
+SOC_DEMO mats=1000 mismatches=0 sw_cyc=23588565 hw_cyc=801000 sa_run_cyc=12 speedup_x100=2944
+PASS
+SOC_DONE PASS cycles=27229678 retired=3869823 cpi=7.0364 lu=8094 br=772189 iw=21689200 dw=1211491 tohost=0x00000001 imem_err=0 dmem_err=0

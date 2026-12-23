@@ -1,0 +1,16 @@
+2K performance run parameters for coremark.
+CoreMark Size    : 666
+Total ticks      : 5361418
+Total time (secs): 53
+Iterations/Sec   : 0
+Iterations       : 1
+Compiler version : riscv64-unknown-elf-gcc 10.2.0
+Compiler flags   : -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
+Memory location  : STATIC (64 KB RAM)
+seedcrc          : 0xe9f5
+[0]crclist       : 0xe714
+[0]crcmatrix     : 0x1fd7
+[0]crcstate      : 0x8e3a
+[0]crcfinal      : 0xe714
+Correct operation validated. See README.md for run and reporting rules.
+SOC_DONE PASS cycles=5577270 retired=772756 cpi=7.2174 lu=20614 br=159203 iw=4447124 dw=324222 tohost=0x00000001 imem_err=0 dmem_err=0

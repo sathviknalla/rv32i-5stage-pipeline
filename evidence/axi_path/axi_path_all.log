@@ -1,0 +1,6 @@
+DIRECTED_58 AXI BEX=0: AXI_DONE PASS cycles=2066 retired=260 proto_errs=0 im_err=0 dm_err=0 tohost=0x00000001
+AXI_LOCKSTEP BEX=0: 500/500 PASS (140309 insns, 0 mismatches, 0 proto errs)
+AXI_ACT4 BEX=0: 38/38 PASS (1 SKIP: I-fence-00), 9706 sig words
+DIRECTED_58 AXI BEX=1: AXI_DONE PASS cycles=2010 retired=260 proto_errs=0 im_err=0 dm_err=0 tohost=0x00000001
+AXI_LOCKSTEP BEX=1: 500/500 PASS (140309 insns, 0 mismatches, 0 proto errs)
+AXI_ACT4 BEX=1: 38/38 PASS (1 SKIP: I-fence-00), 9706 sig words
