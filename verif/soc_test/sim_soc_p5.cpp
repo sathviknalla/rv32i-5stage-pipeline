@@ -4,6 +4,12 @@
 #include <fstream>
 #include <vector>
 #include "Vrv32i_soc.h"
+#ifdef VERILATOR_V5
+#include "Vrv32i_soc___024root.h"
+#define ROOT(t) ((t)->rootp)
+#else
+#define ROOT(t) (t)
+#endif
 #include "verilated.h"
 
 int main(int argc, char** argv) {
@@ -18,7 +24,7 @@ int main(int argc, char** argv) {
     uint32_t tohost_word = (tohost_addr - 0x80000000u) >> 2;
 
     Vrv32i_soc* top = new Vrv32i_soc;
-    for (int i = 0; i < 16384; i++) top->rv32i_soc__DOT__u_ram__DOT__mem[i] = 0;
+    for (int i = 0; i < 16384; i++) ROOT(top)->rv32i_soc__DOT__u_ram__DOT__mem[i] = 0;
 
     std::ifstream f(bin_path, std::ios::binary);
     if (!f) { fprintf(stderr, "Cannot open %s\n", bin_path); return 2; }
@@ -26,7 +32,7 @@ int main(int argc, char** argv) {
     for (size_t i = 0; i < buf.size() && i < 65536; i += 4) {
         uint32_t w = 0;
         for (int b = 0; b < 4 && (i + b) < buf.size(); b++) w |= ((uint32_t)buf[i + b]) << (8 * b);
-        top->rv32i_soc__DOT__u_ram__DOT__mem[i >> 2] = w;
+        ROOT(top)->rv32i_soc__DOT__u_ram__DOT__mem[i >> 2] = w;
     }
 
     top->clk = 0;
@@ -48,13 +54,13 @@ int main(int argc, char** argv) {
             fflush(stdout);
         }
 
-        uint32_t th = top->rv32i_soc__DOT__u_ram__DOT__mem[tohost_word];
+        uint32_t th = ROOT(top)->rv32i_soc__DOT__u_ram__DOT__mem[tohost_word];
         if (th != 0) {
-            uint64_t ret = top->rv32i_soc__DOT__u_core__DOT__perf_retired;
-            uint64_t lu  = top->rv32i_soc__DOT__u_core__DOT__perf_lu_stalls;
-            uint64_t br  = top->rv32i_soc__DOT__u_core__DOT__perf_br_flushes;
-            uint64_t iw  = top->rv32i_soc__DOT__u_core__DOT__perf_imem_waits;
-            uint64_t dw  = top->rv32i_soc__DOT__u_core__DOT__perf_dmem_waits;
+            uint64_t ret = ROOT(top)->rv32i_soc__DOT__u_core__DOT__perf_retired;
+            uint64_t lu  = ROOT(top)->rv32i_soc__DOT__u_core__DOT__perf_lu_stalls;
+            uint64_t br  = ROOT(top)->rv32i_soc__DOT__u_core__DOT__perf_br_flushes;
+            uint64_t iw  = ROOT(top)->rv32i_soc__DOT__u_core__DOT__perf_imem_waits;
+            uint64_t dw  = ROOT(top)->rv32i_soc__DOT__u_core__DOT__perf_dmem_waits;
             printf("SOC_DONE %s cycles=%llu retired=%llu cpi=%.4f lu=%llu br=%llu iw=%llu dw=%llu tohost=0x%08x imem_err=%d dmem_err=%d\n",
                    (th == 1) ? "PASS" : "FAIL",
                    (unsigned long long)cyc,
@@ -73,14 +79,14 @@ int main(int argc, char** argv) {
     }
     fprintf(stderr, "SOC_TIMEOUT after %llu cycles pc=0x%08x im_st=%d dm_st=%d im_err=%d dmem_err=%d dmem_addr=0x%08x dmem_valid=%d dmem_we=%d\n",
             (unsigned long long)max_cycles,
-            top->rv32i_soc__DOT__u_core__DOT__pc_if,
-            (int)top->rv32i_soc__DOT__im_st,
-            (int)top->rv32i_soc__DOT__dm_st,
+            ROOT(top)->rv32i_soc__DOT__u_core__DOT__pc_if,
+            (int)ROOT(top)->rv32i_soc__DOT__im_st,
+            (int)ROOT(top)->rv32i_soc__DOT__dm_st,
             (int)top->imem_bus_error,
             (int)top->dmem_bus_error,
-            top->rv32i_soc__DOT__u_core__DOT__alu_result_mem,
-            (int)top->rv32i_soc__DOT__dmem_valid,
-            (int)top->rv32i_soc__DOT__u_core__DOT__MemWrite_mem);
+            ROOT(top)->rv32i_soc__DOT__u_core__DOT__alu_result_mem,
+            (int)ROOT(top)->rv32i_soc__DOT__dmem_valid,
+            (int)ROOT(top)->rv32i_soc__DOT__u_core__DOT__MemWrite_mem);
     delete top;
     return 1;
 }

@@ -9,9 +9,15 @@ CM_DIR="$HOME/tools/coremark"
 TMP=$(mktemp -d /tmp/soc_demo_XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
 
+VER_MAJOR=$(verilator --version | awk '{print $2}' | cut -d. -f1)
+VCFLAGS=()
+if [ "${VER_MAJOR:-0}" -ge 5 ]; then
+    VCFLAGS=(-CFLAGS -DVERILATOR_V5)
+fi
+
 verilator --cc --exe --build -j 4 \
     -Wno-WIDTH -Wno-UNUSED -Wno-UNOPTFLAT -Wno-CASEINCOMPLETE -Wno-BLKSEQ -Wno-UNSIGNED \
-    --public-flat-rw -GBRANCH_IN_EX="$BEX" --top-module rv32i_soc -Mdir "$TMP/obj_soc" \
+    --public-flat-rw -GBRANCH_IN_EX="$BEX" ${VCFLAGS[@]+"${VCFLAGS[@]}"} --top-module rv32i_soc -Mdir "$TMP/obj_soc" \
     "$REPO/rv32i_core.v" "$REPO/rtl/rv32i_core_bus.v" \
     "$REPO/rtl/soc/axi_lite_imem_master.v" "$REPO/rtl/soc/axi_lite_dmem_master.v" \
     "$REPO/rtl/soc/bram_64k.v" \
@@ -19,7 +25,7 @@ verilator --cc --exe --build -j 4 \
     "$REPO/rtl/vendor/systolic_array/requant_unit.v" "$REPO/rtl/vendor/systolic_array/skip_counter.v" \
     "$REPO/rtl/vendor/systolic_array/cycle_ctrl.v" "$REPO/rtl/vendor/systolic_array/systolic_array.v" \
     "$REPO/rtl/soc/axi_systolic_wrapper.v" "$REPO/rtl/soc/rv32i_soc.v" \
-    "$REPO/verif/soc_test/sim_soc_p5.cpp" >/dev/null 2>&1
+    "$REPO/verif/soc_test/sim_soc_p5.cpp"
 
 riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static \
     -T "$REPO/sw/soc_demo/link.ld" -o "$TMP/demo.elf" \
