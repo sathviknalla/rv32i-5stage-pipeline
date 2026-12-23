@@ -1,0 +1,5 @@
+WARNING: instr_mem.v:8: $readmemh(imem.mem): Not enough words in the file for the requested range [0:1023].
+WARNING: data_mem.v:15: $readmemh(dmem.mem): Not enough words in the file for the requested range [0:1023].
+========================================================
+PASS: All 58 RV32I checks passed in 292 cycles.
+========================================================

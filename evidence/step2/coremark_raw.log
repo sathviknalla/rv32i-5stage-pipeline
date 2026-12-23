@@ -6,7 +6,7 @@ Total time (secs): 12
 Iterations/Sec   : 0
 Iterations       : 1
 Compiler version : riscv64-unknown-elf-gcc 10.2.0
-Compiler flags   : -march=rv32i -mabi=ilp32 -O2
+Compiler flags   : -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
 Memory location  : STATIC (64 KB RAM)
 seedcrc          : 0xe9f5
 [0]crclist       : 0xe714
@@ -14,7 +14,7 @@ seedcrc          : 0xe9f5
 [0]crcstate      : 0x8e3a
 [0]crcfinal      : 0xe714
 Correct operation validated. See README.md for run and reporting rules.
-BUS_DONE PASS cycles=1269846 retired=772138 lu_stalls=20620 br_flushes=159029 imem_waits=0 dmem_waits=0 tohost=0x00000001
+BUS_DONE PASS cycles=1270158 retired=772294 lu_stalls=20659 br_flushes=159068 imem_waits=0 dmem_waits=0 tohost=0x00000001
 
 
 === perf FIX_LOAD_USE=1 ===
@@ -25,7 +25,7 @@ Total time (secs): 12
 Iterations/Sec   : 0
 Iterations       : 1
 Compiler version : riscv64-unknown-elf-gcc 10.2.0
-Compiler flags   : -march=rv32i -mabi=ilp32 -O2
+Compiler flags   : -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
 Memory location  : STATIC (64 KB RAM)
 seedcrc          : 0xe9f5
 [0]crclist       : 0xe714
@@ -33,7 +33,7 @@ seedcrc          : 0xe9f5
 [0]crcstate      : 0x8e3a
 [0]crcfinal      : 0xe714
 Correct operation validated. See README.md for run and reporting rules.
-BUS_DONE PASS cycles=1269799 retired=772142 lu_stalls=20575 br_flushes=159027 imem_waits=0 dmem_waits=0 tohost=0x00000001
+BUS_DONE PASS cycles=1270111 retired=772298 lu_stalls=20614 br_flushes=159066 imem_waits=0 dmem_waits=0 tohost=0x00000001
 
 
 === val FIX_LOAD_USE=0 ===
@@ -44,7 +44,7 @@ Total time (secs): 13
 Iterations/Sec   : 0
 Iterations       : 1
 Compiler version : riscv64-unknown-elf-gcc 10.2.0
-Compiler flags   : -march=rv32i -mabi=ilp32 -O2
+Compiler flags   : -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
 Memory location  : STATIC (64 KB RAM)
 seedcrc          : 0x18f2
 [0]crclist       : 0xe3c1
@@ -52,7 +52,7 @@ seedcrc          : 0x18f2
 [0]crcstate      : 0x8d84
 [0]crcfinal      : 0xe3c1
 Correct operation validated. See README.md for run and reporting rules.
-BUS_DONE PASS cycles=1363019 retired=825333 lu_stalls=21085 br_flushes=172200 imem_waits=0 dmem_waits=0 tohost=0x00000001
+BUS_DONE PASS cycles=1363331 retired=825489 lu_stalls=21124 br_flushes=172239 imem_waits=0 dmem_waits=0 tohost=0x00000001
 
 
 === val FIX_LOAD_USE=1 ===
@@ -63,7 +63,7 @@ Total time (secs): 13
 Iterations/Sec   : 0
 Iterations       : 1
 Compiler version : riscv64-unknown-elf-gcc 10.2.0
-Compiler flags   : -march=rv32i -mabi=ilp32 -O2
+Compiler flags   : -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
 Memory location  : STATIC (64 KB RAM)
 seedcrc          : 0x18f2
 [0]crclist       : 0xe3c1
@@ -71,5 +71,5 @@ seedcrc          : 0x18f2
 [0]crcstate      : 0x8d84
 [0]crcfinal      : 0xe3c1
 Correct operation validated. See README.md for run and reporting rules.
-BUS_DONE PASS cycles=1362974 retired=825333 lu_stalls=21040 br_flushes=172200 imem_waits=0 dmem_waits=0 tohost=0x00000001
+BUS_DONE PASS cycles=1363286 retired=825489 lu_stalls=21079 br_flushes=172239 imem_waits=0 dmem_waits=0 tohost=0x00000001
 

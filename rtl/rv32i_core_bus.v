@@ -54,7 +54,6 @@ module rv32i_core_bus #(
     // Forward declarations of pipeline state
     // ------------------------------------------------------------------
     reg [31:0] pc_if;
-    reg        fetch_discard; // branch redirect happened while imem fetch pending
 
     reg [31:0] pc_id, instr_id;
     reg        valid_id;
@@ -196,7 +195,7 @@ module rv32i_core_bus #(
         .rs2_addr(rs2_addr_id),
         .rd_addr(rd_addr_wb),
         .rd_data(rd_data_wb),
-        .reg_write(valid_wb && RegWrite_wb),
+        .reg_write(valid_wb && RegWrite_wb && !pipe_stall),
         .rs1_data(rs1_data_id),
         .rs2_data(rs2_data_id)
     );
@@ -296,7 +295,6 @@ module rv32i_core_bus #(
     always @(posedge clk) begin
         if (rst) begin
             pc_if            <= RESET_PC;
-            fetch_discard    <= 1'b0;
             pending_redirect <= 1'b0;
             pending_target   <= 32'd0;
             dmem_done        <= 1'b0;
@@ -347,7 +345,6 @@ module rv32i_core_bus #(
                 if (pc_redirect && !pending_redirect) begin
                     pending_redirect <= 1'b1;
                     pending_target   <= redirect_target;
-                    fetch_discard    <= 1'b1;
                 end
             end else begin
                 // Advance pipeline (both ports ready or already completed)
@@ -359,7 +356,6 @@ module rv32i_core_bus #(
                     perf_br_flushes <= perf_br_flushes + 64'd1;
                     pc_if            <= pending_redirect ? pending_target : redirect_target;
                     pending_redirect <= 1'b0;
-                    fetch_discard    <= 1'b0;
                     // Flush IF/ID, ID/EX, EX/MEM
                     pc_id <= 0; instr_id <= 32'h0000_0013; valid_id <= 1'b0;
                     pc_ex <= 0; instr_ex <= 32'h0000_0013; valid_ex <= 1'b0;
@@ -382,9 +378,8 @@ module rv32i_core_bus #(
                     // Normal advance
                     pc_if <= pc_if + 32'd4;
                     pc_id <= pc_if;
-                    instr_id <= fetch_discard ? 32'h0000_0013 : (imem_done ? imem_rdata_q : imem_rdata);
-                    valid_id <= !fetch_discard;
-                    fetch_discard <= 1'b0;
+                    instr_id <= imem_done ? imem_rdata_q : imem_rdata;
+                    valid_id <= 1'b1;
 
                     pc_ex <= pc_id; instr_ex <= instr_id; valid_ex <= valid_id;
                     rs1_data_ex <= rs1_data_id; rs2_data_ex <= rs2_data_id; imm_ext_ex <= imm_ext_id;

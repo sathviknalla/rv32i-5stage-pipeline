@@ -19,7 +19,7 @@
 #define MAIN_HAS_NORETURN 0
 
 #ifndef ITERATIONS
-#define ITERATIONS 2
+#define ITERATIONS 1
 #endif
 
 #ifndef TOTAL_DATA_SIZE
@@ -31,7 +31,7 @@
 #endif
 
 #ifndef COMPILER_FLAGS
-#define COMPILER_FLAGS "-march=rv32i -mabi=ilp32 -O2"
+#define COMPILER_FLAGS "-march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc"
 #endif
 
 #ifndef MEM_LOCATION
