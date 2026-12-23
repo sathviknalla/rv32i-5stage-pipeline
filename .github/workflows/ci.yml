@@ -53,7 +53,7 @@ jobs:
         if: steps.cache-spike.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/tools
-          git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git ~/tools/spike_src
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/riscv-software-src/riscv-isa-sim.git ~/tools/spike_src
           mkdir -p ~/tools/spike_src/build && cd ~/tools/spike_src/build
           ../configure --prefix=$HOME/tools/spike_install
           CXXFLAGS="-g -O2 -Wno-error=maybe-uninitialized" make -j$(nproc)

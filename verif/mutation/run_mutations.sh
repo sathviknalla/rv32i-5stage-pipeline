@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-export PATH="/home/sathvik/tools/spike_install/bin:$HOME/.local/bin:$PATH"
+export PATH="$HOME/tools/spike_install/bin:$HOME/.local/bin:$PATH"
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 TMP=$(mktemp -d /tmp/rv32i_mut_XXXXXX)
 trap 'rm -rf "$TMP"' EXIT
