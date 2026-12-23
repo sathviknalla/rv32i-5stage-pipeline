@@ -1,0 +1,11 @@
+COREMARK SIMULATION REPORT (NOT REPORTABLE — simulation < 10 s)
+Compiler: riscv64-unknown-elf-gcc () 10.2.0
+Flags: -march=rv32i -mabi=ilp32 -O2 -ffreestanding -nostdlib -static -lgcc
+Memory: 64 KB RAM @ 0x80000000, 0-wait-state imem/dmem handshake, data size = 2000 B, iterations = 1
+---
+Config                 | Seeds              | Status |  Timed cyc |  CM/MHz |    CPI | LU stalls | BR flush
+------------------------------------------------------------------------------------------------------------
+FIX_LOAD_USE=0         | 0x0,0x0,0x66       | PASS   |    1223142 |  0.8176 |  1.645 |     20620 |   159029
+FIX_LOAD_USE=1         | 0x0,0x0,0x66       | PASS   |    1223111 |  0.8176 |  1.645 |     20575 |   159027
+FIX_LOAD_USE=0         | 0x3415,0x3415,0x66 | PASS   |    1316545 |  0.7596 |  1.651 |     21085 |   172200
+FIX_LOAD_USE=1         | 0x3415,0x3415,0x66 | PASS   |    1316514 |  0.7596 |  1.651 |     21040 |   172200

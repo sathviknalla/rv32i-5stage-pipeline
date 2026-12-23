@@ -1,0 +1,3 @@
+STEP 2 BUS HANDSHAKE REGRESSION SUMMARY (random imem_ready & dmem_ready delays)
+Lockstep (0..3 cycle random delays): 100/100 seeds PASS, 28051 instructions matched, imem_waits=51808, dmem_waits=10127
+ACT4 rv32i/I (0..2 cycle random delays): 38/38 PASS (1 SKIP: I-fence-00), 9706 signature words matched vs Spike
